@@ -41,5 +41,40 @@ requestAnimationFrame(loop);
 /* scroll reveal with a gentle stagger */
 (()=>{const els=[...document.querySelectorAll('.sec .cd,.sec .row,.tl li,.funseg,.jg>*,.tk>*')];els.forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=(i%4)*60+'ms'});const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});els.forEach(el=>io.observe(el))})();
 /* cursor glow */
-(()=>{if(!matchMedia('(hover:hover)').matches)return;const g=document.createElement('div');g.id='glow';g.setAttribute('aria-hidden','true');document.body.appendChild(g);let gx=innerWidth/2,gy=innerHeight/2,tx=gx,ty=gy;addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY},{passive:true});(function f(){gx+=(tx-gx)*.08;gy+=(ty-gy)*.08;g.style.transform='translate('+gx+'px,'+gy+'px)';requestAnimationFrame(f)})()})();
+(() => {
+  const enabled = matchMedia('(any-pointer: fine) and (prefers-reduced-motion: no-preference)');
+  const glow = document.createElement('div');
+  glow.id = 'glow';
+  glow.setAttribute('aria-hidden', 'true');
+  document.body.append(glow);
+  let x, y, targetX, targetY, frame;
+
+  function draw() {
+    x += (targetX - x) * .22;
+    y += (targetY - y) * .22;
+    glow.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    frame = Math.hypot(targetX - x, targetY - y) > .5
+      ? requestAnimationFrame(draw) : undefined;
+  }
+
+  function hide() {
+    cancelAnimationFrame(frame);
+    frame = x = undefined;
+    glow.className = '';
+  }
+
+  addEventListener('pointermove', event => {
+    if (!enabled.matches || event.pointerType !== 'mouse') return;
+    targetX = event.clientX;
+    targetY = event.clientY;
+    x ??= targetX;
+    y ??= targetY;
+    if (!frame) draw();
+    glow.classList.add('visible');
+    glow.classList.toggle('interactive', Boolean(event.target.closest('a, button, summary')));
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', hide);
+  addEventListener('blur', hide);
+  enabled.addEventListener('change', hide);
+})();
 (()=>{const g=document.querySelector('.game-btn');if(g&&location.pathname.endsWith('games.html'))g.setAttribute('aria-current','page')})();

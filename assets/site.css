@@ -130,8 +130,24 @@ footer{border-top:1px solid var(--ln);margin-top:0}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
 /* cursor glow, follows the pointer on fine pointers */
-#glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(circle,rgba(var(--dot),.075),transparent 65%);pointer-events:none;z-index:1}
-@media(hover:none){#glow{display:none}}
+#glow {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .18s ease;
+}
+#glow.visible { opacity: 1; }
+#glow::before {
+  content: "";
+  position: absolute;
+  inset: -165px;
+  background: radial-gradient(circle, rgba(var(--dot), .19), transparent 68%);
+  transition: scale .2s ease;
+}
+#glow.interactive::before { scale: 1.22; }
+@media (prefers-reduced-motion: reduce) { #glow { display: none; } }
 /* primary button shine sweep */
 .btn.p{position:relative;overflow:hidden}
 .btn.p::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.35) 50%,transparent 60%);transform:translateX(-130%);transition:transform .7s ease}
