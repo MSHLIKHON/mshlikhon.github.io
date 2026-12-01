@@ -1,0 +1,19 @@
+.welcome-console {
+  max-width: 34rem;
+  margin: 1.25rem 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+  font: .82rem/1.5 "JetBrains Mono", monospace;
+}
+
+.console-heading {
+  padding: .6rem .9rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.console-heading span, .console-links a { color: var(--accent); }
+.console-heading span { margin-right: .5rem; }
+.console-links { display: flex; flex-wrap: wrap; gap: .25rem 1rem; padding: .4rem .9rem; }
+.console-links a { padding: .55rem 0; }
+.console-links a:hover, .console-links a:focus-visible { text-decoration: underline; }
