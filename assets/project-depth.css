@@ -1,0 +1,38 @@
+.project-deck > .cd {
+  position: relative;
+  isolation: isolate;
+  box-shadow: 0 4px 0 var(--line), 0 14px 28px #0002;
+  transition: transform .24s ease, box-shadow .24s ease;
+}
+
+.project-deck > .cd:focus-within {
+  box-shadow: 0 0 0 2px var(--accent), 0 12px 28px #0003;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-deck > .cd.is-tilting {
+    z-index: 1;
+    transform: perspective(950px) translateY(-5px)
+      rotateX(var(--project-rx, 0deg)) rotateY(var(--project-ry, 0deg));
+    box-shadow: 0 6px 0 var(--line), 0 22px 42px #0005;
+    transition-duration: .12s;
+  }
+
+  .project-deck > .cd.is-tilting::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(circle at var(--project-x, 50%) var(--project-y, 50%),
+      color-mix(in srgb, var(--accent) 15%, transparent), transparent 65%);
+  }
+
+  @media (hover: none) {
+    .project-deck > .cd:active { transform: scale(.985); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-deck > .cd { transition: none; }
+}

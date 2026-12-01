@@ -110,7 +110,8 @@ simjs = ("<script>(()=>{const a={'Dhaka North':{'09:00':0,'14:00':2,'17:30':1},'
          "const f=()=>{const n=a[s.value][t.value];o.textContent=n?n+' bays free at '+s.value+' at '+t.value+'.':s.value+' is fully booked at '+t.value+'. Try another time.'};"
          "s.onchange=t.onchange=f;f();document.getElementById('ch').onclick=()=>{const n=a[s.value][t.value];if(!n){f();return}a[s.value][t.value]--;o.textContent='Slot held at '+s.value+' for '+t.value+'. Sample only, nothing was booked.'}})();</script>")
 shell('projects', 'Projects | Md. Shyed Hasan Likhon', 'Selected projects by Md. Shyed Hasan Likhon: Prostuti, Focus on Target, UIU Compass, BloodBridge BD, Career Copilot Lab and the ChargeBD concept.',
-      '<main id="top">' + ph('Selected work', 'Live web apps, software prototypes and academic projects.') + sec(fl + '<div class="g2">%s</div>' % pc) + sec(sim) + simjs + '</main>')
+      '<main id="top">' + ph('Selected work', 'Live web apps, software prototypes and academic projects.') + sec(fl + '<div class="g2 project-deck">%s</div>' % pc) + sec(sim) + simjs + '</main>',
+      js=('project-depth.js',), css=('project-depth.css',))
 
 # ---------------- skills
 S = [('C', 'C', 'Comfortable', 'Programming fundamentals, problem solving and academic exercises.'), ('PY', 'Python', 'Learning', 'Career Copilot workflow, scripting and application logic.'),
