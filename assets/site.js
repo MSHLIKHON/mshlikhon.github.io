@@ -46,7 +46,10 @@ requestAnimationFrame(loop);
   const glow = document.createElement('div');
   glow.id = 'glow';
   glow.setAttribute('aria-hidden', 'true');
-  document.body.append(glow);
+  const pointer = document.createElement('div');
+  pointer.className = 'digital-pointer';
+  pointer.setAttribute('aria-hidden', 'true');
+  document.body.append(glow, pointer);
   let x, y, targetX, targetY, frame;
 
   function draw() {
@@ -61,17 +64,28 @@ requestAnimationFrame(loop);
     cancelAnimationFrame(frame);
     frame = x = undefined;
     glow.className = '';
+    pointer.classList.remove('visible', 'interactive');
+    document.documentElement.classList.remove('digital-cursor');
   }
 
   addEventListener('pointermove', event => {
-    if (!enabled.matches || event.pointerType !== 'mouse') return;
+    if (!enabled.matches || event.pointerType !== 'mouse'
+      || event.target.closest('input, textarea, select, [contenteditable], iframe')) {
+      hide();
+      return;
+    }
     targetX = event.clientX;
     targetY = event.clientY;
     x ??= targetX;
     y ??= targetY;
     if (!frame) draw();
     glow.classList.add('visible');
-    glow.classList.toggle('interactive', Boolean(event.target.closest('a, button, summary')));
+    const interactive = Boolean(event.target.closest('a, button, summary'));
+    glow.classList.toggle('interactive', interactive);
+    pointer.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
+    pointer.classList.add('visible');
+    pointer.classList.toggle('interactive', interactive);
+    document.documentElement.classList.add('digital-cursor');
   }, { passive: true });
   document.documentElement.addEventListener('pointerleave', hide);
   addEventListener('blur', hide);
