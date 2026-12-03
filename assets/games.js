@@ -7,7 +7,12 @@ function saveBest(game, score) { try { localStorage.setItem('msh-arcade-' + game
     document.dispatchEvent(new Event('arcadechange'));
   }
   tabs.forEach((tab, i) => {
-    tab.addEventListener('click', () => select(tab));
+    tab.addEventListener('click', () => {
+      select(tab);
+      if (matchMedia('(max-width: 760px)').matches) {
+        document.getElementById(tab.dataset.game).scrollIntoView({ block: 'start' });
+      }
+    });
     tab.addEventListener('keydown', e => {
       let next;
       if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (i + 1) % tabs.length;
@@ -36,6 +41,7 @@ function boardButtons(board, count, choose) {
   const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
   const cells = boardButtons(document.querySelector('#ttt-board'), 9, play);
   let board, pending, busy, ended;
+  const results = { X: 0, O: 0, draws: 0 };
   const winner = mark => wins.some(line => line.every(i => board[i] === mark));
   const available = () => board.flatMap((mark, i) => mark ? [] : [i]);
 
@@ -54,6 +60,9 @@ function boardButtons(board, count, choose) {
     else if (!available().length) status.textContent = 'Draw.';
     else return false;
     ended = true;
+    results[winner(mark) ? mark : 'draws']++;
+    document.querySelector('#ttt-record').textContent =
+      `You ${results.X} · Computer ${results.O} · Draws ${results.draws}`;
     return true;
   }
 
@@ -114,7 +123,7 @@ function boardButtons(board, count, choose) {
   const status = document.querySelector('#memory-status');
   if (!status) return;
   const cells = boardButtons(document.querySelector('#memory-board'), 12, flip);
-  let deck, open, matched, turns, pending;
+  let deck, open, matched, turns, pending, feedback;
 
   function render() {
     cells.forEach((cell, i) => {
@@ -128,21 +137,24 @@ function boardButtons(board, count, choose) {
     const pairs = matched.size / 2;
     if (pairs === 6) { const best = readBest('memory'); if (!best || turns < best) saveBest('memory', turns); }
     document.querySelector('#memory-best').textContent = `Best: ${readBest('memory') || '—'} turns`;
-    status.textContent = pairs === 6 ? `All six pairs in ${turns} turns!` : `${turns} turns · ${pairs} of 6 pairs`;
+    status.textContent = pairs === 6 ? `All six pairs in ${turns} turns!` : `${feedback} · ${turns} turns · ${pairs}/6 pairs`;
   }
 
   function flip(i) {
     if (open.length === 2 || open.includes(i) || matched.has(i)) return;
     open.push(i);
+    feedback = 'Pick a second card';
     if (open.length === 2) {
       turns++;
       const [first, second] = open;
       if (deck[first] === deck[second]) {
+        feedback = 'Match found';
         matched.add(first);
         matched.add(second);
         open = [];
       } else {
-        pending = setTimeout(() => { open = []; render(); }, 700);
+        feedback = 'No match';
+        pending = setTimeout(() => { open = []; feedback = 'Pick a card'; render(); }, 900);
       }
     }
     render();
@@ -158,6 +170,7 @@ function boardButtons(board, count, choose) {
     open = [];
     matched = new Set();
     turns = 0;
+    feedback = 'Pick a card';
     render();
   }
   document.querySelector('#memory-reset').addEventListener('click', reset);
@@ -212,9 +225,9 @@ function boardButtons(board, count, choose) {
     direction = next;
     const head = [body[0][0] + direction[0], body[0][1] + direction[1]];
     const eats = same(head, food);
-    if (head.some(n => n < 0 || n >= size) ||
-        (eats ? body : body.slice(0, -1)).some(cell => same(head, cell))) {
-      stop(`Game over. ${score} cells collected.`);
+    const hitWall = head.some(n => n < 0 || n >= size);
+    if (hitWall || (eats ? body : body.slice(0, -1)).some(cell => same(head, cell))) {
+      stop(`${hitWall ? 'Hit a wall' : 'Hit your tail'}. ${score} cells collected.`);
       return;
     }
     body.unshift(head);
@@ -332,7 +345,7 @@ function boardButtons(board, count, choose) {
       button.querySelector('strong').textContent = `${Math.floor(car.battery)}%`;
       button.querySelector('i').style.width = `${car.battery}%`;
       const patience = button.querySelector('.patience');
-      patience.textContent = `${Math.ceil(car.patience)}s left${selected === i ? ' ⚡' : ''}`;
+      patience.textContent = `${Math.ceil(car.patience)}s left${active && !paused && selected === i ? ' · Charging' : ''}`;
       patience.classList.toggle('urgent', car.patience < 5);
       button.setAttribute('aria-label', `Bay ${i + 1}, ${Math.floor(car.battery)} percent charged, ${Math.ceil(car.patience)} seconds left${selected === i ? ', charging' : ''}`);
     });

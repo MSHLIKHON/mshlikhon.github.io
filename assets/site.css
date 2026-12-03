@@ -206,7 +206,7 @@ t += """
 .game-btn{display:inline-flex;align-items:center;gap:8px;margin-left:10px;padding:10px 16px;border:1px solid var(--ln2);border-radius:12px;background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 26%,transparent),color-mix(in srgb,var(--ac) 10%,transparent));color:var(--ac);font:600 .85rem var(--m);transition:transform .18s ease,box-shadow .18s ease,border-color .2s}
 .game-btn:hover{transform:translateY(-2px);border-color:var(--ac)}
 .game-btn:active{transform:translateY(1px) scale(.97)}
-.game-btn[aria-current]{background:var(--ac);color:var(--ink)}
+nav a.game-btn[aria-current="page"]{background:var(--ac);color:var(--ink)!important}
 .gb-tri{width:0;height:0;border-left:9px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
 @media(max-width:760px){.game-btn{padding:9px 12px;margin-left:6px}}
 /* eclipse theme toggle */
