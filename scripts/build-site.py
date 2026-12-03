@@ -33,7 +33,7 @@ WMARK = '<div class="wmark" aria-hidden="true">LIKHON_</div>'
 def shell(key, title, desc, main, js=(), css=(), noindex=False):
     home = key == 'index'
     url = BASE + ('' if home else key + '.html')
-    links = ''.join('<a href="%s.html"%s>%s</a>' % (k, ' aria-current="page"' if k == key else '', n) for k, n in NAV if k != 'games')
+    links = ''.join('<a href="%s"%s>%s</a>' % ("./" if k == "index" else k + ".html", ' aria-current="page"' if k == key else '', n) for k, n in NAV if k != 'games')
     foot = ''.join('<a href="%s.html">%s</a>' % (k, n) for k, n in FOOT)
     head = ('<!doctype html>\n<html lang="en" data-theme="dark">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
         '<title>%s</title>\n<meta name="description" content="%s">\n<link rel="canonical" href="%s">\n%s'
@@ -48,13 +48,13 @@ def shell(key, title, desc, main, js=(), css=(), noindex=False):
         ''.join('<link rel="stylesheet" href="assets/%s">\n' % c for c in css),
         '<script type="application/ld+json">%s</script>\n' % LD if home else '')
     field = '' if home else '<canvas id="field" aria-hidden="true"></canvas>'
-    body = ('<body>\n%s<div id="bar"></div>' + field + '<div id="pv" aria-hidden="true"><img alt=""></div>\n'
-        '<header><nav class="w" aria-label="Primary"><a class="brand" href="index.html"><img class="brand-av" src="assets/profile-avatar-v2.jpg" alt="" width="34" height="34">LIKHON<i>_</i></a><div class="ls">%s</div>'
+    body = ('<body>\n<a class="skip-link" href="#top">Skip to content</a>\n<div id="bar"></div>' + field + '<div id="pv" aria-hidden="true"><img alt=""></div>\n'
+        '<header><nav class="w" aria-label="Primary"><a class="brand" href="./"><img class="brand-av" src="assets/profile-avatar-v2.jpg" alt="" width="34" height="34">LIKHON<i>_</i></a><div class="ls">%s</div>'
         '<a class="game-btn" href="games.html"><span class="gb-tri" aria-hidden="true"></span>Games</a><button id="theme" class="theme-btn" type="button" aria-label="Switch light or dark theme"><span class="eclipse" aria-hidden="true"><span class="ecl-core"></span><span class="ecl-shadow"></span></span></button><button id="mt" class="mt" type="button" aria-label="Menu" aria-expanded="false">Menu</button></nav></header>\n'
         + (FUNBAR % FUN.get(key, 'Take a break.')) + '\n'
         '%s\n<footer>' + FUNSEG + '<div class="w fr"><span>© 2026 Md. Shyed Hasan Likhon</span><div>%s</div></div>' + '</footer>\n'
         '<script defer src="assets/site.js"></script>\n%s</body>\n</html>\n') % (
-        '<div class="intro" aria-hidden="true"><div class="intro-in"><span class="intro-word">WELCOME</span><span class="intro-line"></span><span class="intro-sub">to my corner of the web</span></div></div>\n' if home else '', links, main, foot,
+        links, main.replace('<main id="top">', '<main id="top" tabindex="-1">', 1), foot,
         ''.join('<script defer src="assets/%s"></script>\n' % j for j in js))
     (R / (key + '.html')).write_text(head + body, encoding='utf8')
 
@@ -171,6 +171,6 @@ con = ph('Let’s build something useful', 'I’m seeking a junior software engi
 shell('contact', 'Contact | Md. Shyed Hasan Likhon', 'Contact Md. Shyed Hasan Likhon about junior software engineer opportunities, internships and collaboration.', '<main id="top">' + con + '</main>')
 
 # ---------------- thanks and 404
-shell('thanks', 'Message sent | Md. Shyed Hasan Likhon', 'Your message was submitted.', '<main id="top">' + ph('Message sent', 'Thank you for getting in touch. If your message is urgent, reach me on WhatsApp.') + sec('<div class="btns"><a class="btn p" href="index.html">Back to portfolio</a><a class="btn" href="https://wa.me/8801797375496"%s>WhatsApp ↗</a></div>' % EXT) + '</main>', noindex=True)
-shell('404', 'Page not found | Md. Shyed Hasan Likhon', 'This page does not exist.', '<main id="top">' + ph('Page not found', 'The page you opened does not exist or has moved.') + sec('<div class="btns"><a class="btn p" href="index.html">Go to home</a><a class="btn" href="projects.html">See my projects</a></div>') + '</main>', noindex=True)
+shell('thanks', 'Message sent | Md. Shyed Hasan Likhon', 'Your message was submitted.', '<main id="top">' + ph('Message sent', 'Thank you for getting in touch. If your message is urgent, reach me on WhatsApp.') + sec('<div class="btns"><a class="btn p" href="./">Back to portfolio</a><a class="btn" href="https://wa.me/8801797375496"%s>WhatsApp ↗</a></div>' % EXT) + '</main>', noindex=True)
+shell('404', 'Page not found | Md. Shyed Hasan Likhon', 'This page does not exist.', '<main id="top">' + ph('Page not found', 'The page you opened does not exist or has moved.') + sec('<div class="btns"><a class="btn p" href="./">Go to home</a><a class="btn" href="projects.html">See my projects</a></div>') + '</main>', noindex=True)
 print('built', len(list(R.glob('*.html'))), 'pages')

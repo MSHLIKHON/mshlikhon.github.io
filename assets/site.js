@@ -21,7 +21,24 @@ $$('.row[data-img]').forEach(r=>{r.addEventListener('pointerenter',e=>{if(e.poin
 $$('.ring').forEach(r=>new IntersectionObserver((e,o)=>e.forEach(i=>{if(i.isIntersecting){i.target.classList.add('in');o.unobserve(i.target)}}),{threshold:.4}).observe(r));
 /* filters and mobile menu */
 $$('[data-filter]').forEach(b=>b.onclick=()=>{$$('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',x===b));const k=b.dataset.filter;$$('[data-k]').forEach(c=>c.hidden=k!=='all'&&!c.dataset.k.split(' ').includes(k))});
-const mt=$('#mt');if(mt)mt.onclick=()=>{const o=$('nav').classList.toggle('open');mt.setAttribute('aria-expanded',o)};
+const menuToggle = $('#mt');
+if (menuToggle) {
+  const nav = menuToggle.closest('nav');
+  const links = nav.querySelector('.ls');
+  links.id = 'portfolio-navigation';
+  menuToggle.setAttribute('aria-controls', links.id);
+
+  const setMenuOpen = (open) => {
+    nav.classList.toggle('open', open);
+    menuToggle.setAttribute('aria-expanded', String(open));
+  };
+  menuToggle.addEventListener('click', () => setMenuOpen(!nav.classList.contains('open')));
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !nav.classList.contains('open')) return;
+    setMenuOpen(false);
+    menuToggle.focus();
+  });
+}
 /* one render loop */
 const loop=t=>{
 const T=RM?0:t,c=V('--dot'),oy=-(sc*.3)%44;if(fx)fx.clearRect(0,0,W,H);
