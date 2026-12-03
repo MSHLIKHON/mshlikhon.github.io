@@ -5,6 +5,9 @@
   const preview = document.querySelector('#tetris-next').getContext('2d');
   const start = document.querySelector('#tetris-start'), pause = document.querySelector('#tetris-pause');
   const status = document.querySelector('#tetris-status');
+  const pace = document.querySelector('#tetris-pace');
+  let fallDelay = Number(pace.value);
+  let groundedTime = 0;
   const shapes = [ [[1,1,1,1]], [[1,1],[1,1]], [[0,1,0],[1,1,1]], [[0,1,1],[1,1,0]], [[1,1,0],[0,1,1]], [[1,0,0],[1,1,1]], [[0,0,1],[1,1,1]] ];
   const colors = ['#66d9ef','#f7d46e','#c4a0ff','#72f6b1','#ff8291','#7da9ff','#f7ad73'];
   let grid, piece, next, bag = [], score = 0, lines = 0, active = false, paused = false, frame, last = 0, elapsed = 0;
@@ -44,6 +47,7 @@
     if(paused || !active){ctx.fillStyle='#06100dcc';ctx.fillRect(0,235,300,115);ctx.fillStyle='#ecfff7';ctx.textAlign='center';ctx.font='bold 21px system-ui';ctx.fillText(paused?'PAUSED':piece?'GAME OVER':'READY TO STACK',150,285);ctx.font='13px system-ui';ctx.fillText(paused?'Resume when you’re ready':piece?'Try another round':'Press Start Tetris',150,315);}
   }
   function spawn() {
+    groundedTime = 0;
     piece={type:next,matrix:shapes[next].map(row=>row.slice()),x:Math.floor((10-shapes[next][0].length)/2),y:0};next=take();
     if(!fits(piece.matrix,piece.x,piece.y)) {
       active=false;pause.disabled=true;start.textContent='Play again';cancelAnimationFrame(frame);
@@ -69,10 +73,31 @@
     if(action==='drop'){while(fits(piece.matrix,piece.x,piece.y+1)){piece.y++;score+=2;}lock();}
     saveScore();paint();
   }
-  function loop(now){if(!active||paused)return;elapsed+=Math.min(now-last,100);last=now;if(elapsed>=Math.max(90,750-(level()-1)*65)){down();elapsed=0;paint();}if(active)frame=requestAnimationFrame(loop);}
+  function loop(now) {
+    if (!active || paused) return;
+    const delta = Math.min(now - last, 100);
+    last = now;
+    if (fits(piece.matrix, piece.x, piece.y + 1)) {
+      groundedTime = 0;
+      elapsed += delta;
+      if (elapsed >= Math.max(85, fallDelay - (level() - 1) * 60)) {
+        down();
+        elapsed = 0;
+        paint();
+      }
+    } else {
+      groundedTime += delta;
+      if (groundedTime >= 420) {
+        lock();
+        paint();
+      }
+    }
+    if (active) frame = requestAnimationFrame(loop);
+  }
   function togglePause(){if(!active)return;paused=!paused;pause.textContent=paused?'Resume':'Pause';status.textContent=paused?'Paused. Your stack is safe.':'Back in play.';cancelAnimationFrame(frame);if(!paused){last=performance.now();frame=requestAnimationFrame(loop);}paint();}
   start.addEventListener('click',()=>{cancelAnimationFrame(frame);grid=Array.from({length:20},()=>Array(10).fill(0));bag=[];next=take();score=lines=elapsed=0;active=true;paused=false;spawn();pause.disabled=false;pause.textContent='Pause';start.textContent='Restart';status.textContent='Clear lines. Keep room for the next piece.';last=performance.now();paint();frame=requestAnimationFrame(loop);canvas.focus({preventScroll:true});});
   pause.addEventListener('click',togglePause);
+  start.addEventListener('click', () => { fallDelay = Number(pace.value); });
   const keys={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'rotate',ArrowDown:'down',' ':'drop'};
   canvas.addEventListener('keydown',e=>{if(keys[e.key]||e.key.toLowerCase()==='p'){e.preventDefault();if(e.repeat&&(e.key===' '||e.key.toLowerCase()==='p'))return;if(e.key.toLowerCase()==='p')togglePause();else act(keys[e.key]);}});
   panel.querySelectorAll('[data-tetris]').forEach(button=>button.addEventListener('click',()=>act(button.dataset.tetris)));

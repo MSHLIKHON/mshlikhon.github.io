@@ -119,14 +119,17 @@ function boardButtons(board, count, choose) {
 })();
 
 (() => {
-  const names = ['Python', 'SQL', 'Git', 'PHP', 'Java', 'CSS'];
+  const names = ['Python', 'SQL', 'Git', 'PHP', 'Java', 'CSS', 'HTML', 'Linux'];
   const status = document.querySelector('#memory-status');
   if (!status) return;
-  const cells = boardButtons(document.querySelector('#memory-board'), 12, flip);
+  const mode = document.querySelector('#memory-mode');
+  const cells = boardButtons(document.querySelector('#memory-board'), 16, flip);
   let deck, open, matched, turns, pending, feedback;
 
   function render() {
     cells.forEach((cell, i) => {
+      cell.hidden = i >= deck.length;
+      if (cell.hidden) return;
       const shown = open.includes(i) || matched.has(i);
       cell.textContent = shown ? deck[i] : '?';
       cell.classList.toggle('revealed', shown);
@@ -135,9 +138,11 @@ function boardButtons(board, count, choose) {
       cell.setAttribute('aria-disabled', String(shown || open.length === 2));
     });
     const pairs = matched.size / 2;
-    if (pairs === 6) { const best = readBest('memory'); if (!best || turns < best) saveBest('memory', turns); }
-    document.querySelector('#memory-best').textContent = `Best: ${readBest('memory') || '—'} turns`;
-    status.textContent = pairs === 6 ? `All six pairs in ${turns} turns!` : `${feedback} · ${turns} turns · ${pairs}/6 pairs`;
+    const goal = deck.length / 2;
+    const record = goal === 6 ? 'memory' : 'memory-hard';
+    if (pairs === goal) { const best = readBest(record); if (!best || turns < best) saveBest(record, turns); }
+    document.querySelector('#memory-best').textContent = `Best: ${readBest(record) || '—'} turns`;
+    status.textContent = pairs === goal ? `All ${goal} pairs in ${turns} turns!` : `${feedback} · ${turns} turns · ${pairs}/${goal} pairs`;
   }
 
   function flip(i) {
@@ -154,7 +159,7 @@ function boardButtons(board, count, choose) {
         open = [];
       } else {
         feedback = 'No match';
-        pending = setTimeout(() => { open = []; feedback = 'Pick a card'; render(); }, 900);
+        pending = setTimeout(() => { open = []; feedback = 'Pick a card'; render(); }, mode.value === '8' ? 650 : 950);
       }
     }
     render();
@@ -162,7 +167,8 @@ function boardButtons(board, count, choose) {
 
   function reset() {
     clearTimeout(pending);
-    deck = [...names, ...names];
+    const tools = names.slice(0, Number(mode.value));
+    deck = [...tools, ...tools];
     for (let i = deck.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [deck[i], deck[j]] = [deck[j], deck[i]];
@@ -174,6 +180,7 @@ function boardButtons(board, count, choose) {
     render();
   }
   document.querySelector('#memory-reset').addEventListener('click', reset);
+  mode.addEventListener('change', reset);
   reset();
 })();
 
@@ -189,7 +196,8 @@ function boardButtons(board, count, choose) {
   const tile = canvas.width / size;
   const directions = { ArrowLeft: [-1,0], ArrowRight: [1,0], ArrowUp: [0,-1], ArrowDown: [0,1] };
   let body = [[4, 7], [3, 7], [2, 7]], food = [9, 7];
-  let direction, next, timer, score, paused = false, active = false;
+  let direction, timer, score, paused = false, active = false;
+  const queued = [];
   const pause = document.querySelector('#snake-pause');
   const speed = document.querySelector('#snake-speed');
   const bestLabel = document.querySelector('#snake-best');
@@ -222,7 +230,7 @@ function boardButtons(board, count, choose) {
   }
 
   function tick() {
-    direction = next;
+    direction = queued.shift() || direction;
     const head = [body[0][0] + direction[0], body[0][1] + direction[1]];
     const eats = same(head, food);
     const hitWall = head.some(n => n < 0 || n >= size);
@@ -234,6 +242,8 @@ function boardButtons(board, count, choose) {
     if (!eats) body.pop();
     else {
       score++;
+      clearInterval(timer);
+      timer = setInterval(tick, delay());
       if (score > readBest('snake')) saveBest('snake', score);
       bestLabel.textContent = `Best: ${readBest('snake')}`;
       const taken = new Set(body.map(([x, y]) => y * size + x));
@@ -247,14 +257,21 @@ function boardButtons(board, count, choose) {
   }
 
   function turn(key) {
-    if (!timer) return;
+    if (!active || paused) return;
     const candidate = directions[key];
-    if (candidate && !same(candidate, direction.map(n => -n))) next = candidate;
+    const previous = queued.at(-1) || direction;
+    if (!candidate || same(candidate, previous.map(n => -n))) return;
+    if (!same(candidate, previous) && queued.length < 2) queued.push(candidate);
+    if (!timer) {
+      timer = setInterval(tick, delay());
+      status.textContent = `Score: ${score}`;
+    }
   }
+  const delay = () => Math.max(58, Number(speed.value) - Math.floor(score / 3) * 12);
   function togglePause() {
     if (!active) return;
     paused = !paused;
-    clearInterval(timer); timer = paused ? null : setInterval(tick, Number(speed.value));
+    clearInterval(timer); timer = paused ? null : setInterval(tick, delay());
     pause.textContent = paused ? 'Resume' : 'Pause';
     status.textContent = paused ? `Paused · Score: ${score}` : `Score: ${score}`;
   }
@@ -262,11 +279,14 @@ function boardButtons(board, count, choose) {
   canvas.addEventListener('keydown', event => {
     const keys = {w:'ArrowUp',a:'ArrowLeft',s:'ArrowDown',d:'ArrowRight'};
     const key = keys[event.key.toLowerCase()] || event.key;
-    if (key === ' ' && active) { event.preventDefault(); togglePause(); }
+    if (key === ' ' && active) { event.preventDefault(); if (!event.repeat) togglePause(); }
     if (directions[key] && active) { event.preventDefault(); turn(key); }
   });
   let touch;
-  canvas.addEventListener('pointerdown', event => { touch = [event.clientX, event.clientY]; canvas.setPointerCapture(event.pointerId); });
+  canvas.addEventListener('pointerdown', event => {
+    if (active && !paused) { touch = [event.clientX, event.clientY]; canvas.setPointerCapture(event.pointerId); }
+  });
+  canvas.addEventListener('pointercancel', () => { touch = null; });
   canvas.addEventListener('pointerup', event => {
     if (!touch) return;
     const dx = event.clientX - touch[0], dy = event.clientY - touch[1]; touch = null;
@@ -281,13 +301,14 @@ function boardButtons(board, count, choose) {
     clearInterval(timer);
     body = [[4, 7], [3, 7], [2, 7]];
     food = [9, 7];
-    direction = next = directions.ArrowRight;
+    direction = directions.ArrowRight;
+    queued.length = 0;
+    timer = null;
     score = 0;
-    status.textContent = 'Score: 0';
+    status.textContent = 'Choose a direction to move. The snake speeds up as you score.';
     start.textContent = 'Restart Snake';
     paint();
     active = true; paused = false; pause.disabled = false; pause.textContent = 'Pause'; speed.disabled = true;
-    timer = setInterval(tick, Number(speed.value));
     canvas.focus({ preventScroll: true });
   });
   paint();
@@ -330,9 +351,13 @@ function boardButtons(board, count, choose) {
   const status = document.querySelector('#ev-status');
   const clock = document.querySelector('#ev-clock');
   const score = document.querySelector('#ev-score');
+  const mode = document.querySelector('#ev-mode');
   let bays, selected = 0, remaining = 45, charged = 0, missed = 0, active = false, paused = false, last = 0;
   const buttons = boardButtons(document.querySelector('#ev-bays'), 3, select);
-  const newCar = () => ({ battery: 15 + Math.random() * 25, patience: 12 + Math.random() * 9 });
+  const newCar = () => ({
+    battery: 15 + Math.random() * 25,
+    patience: (mode.value === 'rush' ? 7 : 12) + Math.random() * 9
+  });
   buttons.forEach((button, i) => {
     button.innerHTML = `<small>BAY 0${i + 1}</small><span class="ev-car" aria-hidden="true">🚙</span><strong></strong><span class="battery" aria-hidden="true"><i></i></span><small class="patience"></small>`;
   });
@@ -362,7 +387,7 @@ function boardButtons(board, count, choose) {
   }
   start.addEventListener('click', () => {
     bays = Array.from({length:3}, newCar); remaining = 45; charged = missed = selected = 0;
-    active = true; paused = false; last = performance.now();
+    active = true; paused = false; last = performance.now(); mode.disabled = true;
     start.textContent = 'Restart round'; pause.disabled = false; pause.textContent = 'Pause';
     status.textContent = 'Bay 1 is charging. Watch the other drivers’ countdowns.';
     render(); buttons[0].focus({preventScroll:true});
@@ -384,9 +409,10 @@ function boardButtons(board, count, choose) {
       else if (car.patience <= 0) { missed++; bays[i] = newCar(); status.textContent = `A driver left bay ${i + 1}. Keep an eye on the countdowns.`; }
     });
     if (!remaining) {
-      active = false; pause.disabled = true; start.textContent = 'Play again';
-      if (charged > readBest('ev')) saveBest('ev', charged);
-      status.textContent = `Shift complete! ${charged} EVs charged, ${missed} missed. Personal best: ${readBest('ev')}.`;
+      active = false; pause.disabled = true; mode.disabled = false; start.textContent = 'Play again';
+      const record = mode.value === 'rush' ? 'ev-rush' : 'ev';
+      if (charged > readBest(record)) saveBest(record, charged);
+      status.textContent = `Shift complete! ${charged} EVs charged, ${missed} missed. Personal best: ${readBest(record)}.`;
     }
     render();
   }, 100);

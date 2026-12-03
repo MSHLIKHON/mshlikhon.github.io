@@ -62,9 +62,32 @@
 }
 .game-note { font-size: .87rem; }
 .ttt-record { color: var(--accent); font: 600 .875rem/1.5 var(--mono); }
+.arcade-menu button { min-height: 64px; }
+.arcade-menu button b { flex: 0 0 auto; }
+.game-panel { scroll-margin-top: 10px; }
+.game-content { gap: 12px; }
+.game-actions, .game-controls { justify-content: center; }
+.game-controls button { touch-action: manipulation; }
+.game-controls button:active { background: var(--accent); color: var(--ink); }
+.game-board button[hidden] { display: none; }
+.memory-board button:not(.revealed) {
+  color: var(--accent);
+  background: repeating-linear-gradient(135deg, transparent 0 8px, var(--line) 8px 9px), var(--surface);
+}
+.memory-board button.revealed:not(.matched) { background: var(--surface-strong); }
+.game-options {
+  justify-content: space-between;
+  padding: .55rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.game-options label { display: flex; align-items: center; gap: .6rem; }
 @media (max-width: 760px) {
   .arcade-menu span { font-size: .875rem; overflow-wrap: anywhere; }
   .game-controls { justify-content: center; gap: 6px; }
   .tetris-controls button { min-width: 44px; width: auto; }
   .ev-readout { font-size: .75rem; flex-wrap: wrap; }
+  .tetris-layout { width: min(100%, 320px, calc(28svh + 116px)); }
+  #snake-board { width: min(100%, 43svh, 360px); }
 }
