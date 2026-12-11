@@ -133,3 +133,77 @@
   .footer-contact { justify-content: start; }
   .back-top { justify-self: start; }
 }
+
+/* Shared glass surfaces over the portfolio grid. */
+.portfolio-system {
+  --glass: color-mix(in srgb, var(--el) 70%, transparent);
+  --glass-edge: color-mix(in srgb, var(--ac) 28%, var(--ln));
+  --glass-light: color-mix(in srgb, var(--tx) 10%, transparent);
+  background-attachment: fixed;
+}
+.portfolio-system > header,
+.portfolio-system :is(.jump-dialog, .work-preview) {
+  background: var(--glass);
+  border-color: var(--glass-edge);
+  backdrop-filter: blur(18px) saturate(145%);
+  box-shadow: inset 0 1px var(--glass-light), 0 18px 54px -28px #0008;
+}
+.portfolio-system .system-footer {
+  background: linear-gradient(145deg, rgba(var(--dot), .10), transparent 50%), var(--glass);
+  border-top-color: var(--glass-edge);
+}
+.portfolio-system :is(.cd, .feat, .edu, .fm, .arcade-shell, .project-story) {
+  background: linear-gradient(145deg, var(--glass-light), transparent 56%), var(--glass);
+  border-color: var(--glass-edge);
+  box-shadow: inset 0 1px var(--glass-light), 0 12px 32px -22px #0008;
+}
+.portfolio-system .btn:not(.p) {
+  background: linear-gradient(160deg, var(--glass-light), transparent), var(--glass);
+  border-color: var(--glass-edge);
+}
+.portfolio-system .fm :is(input, textarea) {
+  background: color-mix(in srgb, var(--bg) 75%, transparent);
+}
+.portfolio-system .arcade-menu { border-color: var(--glass-edge); }
+.portfolio-system .arcade-stage { background-color: transparent; }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .portfolio-system .glass-depth {
+    position: relative;
+    transition: transform .18s ease-out, box-shadow .22s ease-out;
+  }
+  .portfolio-system .glass-depth.glass-active {
+    z-index: 2;
+    transform: perspective(1100px) translateY(-4px) rotateX(var(--glass-rx)) rotateY(var(--glass-ry));
+    box-shadow: inset 0 1px var(--glass-light), 0 22px 44px -22px #0009;
+  }
+  .glass-depth.glass-active::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(circle at var(--glass-x) var(--glass-y), var(--glass-light), transparent 60%);
+  }
+}
+
+.portfolio-system .digital-pointer::before {
+  inset: 9px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  background: radial-gradient(circle at 32% 27%, var(--tx), transparent 60%), rgba(var(--dot), .26);
+  box-shadow: 0 0 0 1px var(--bg), 0 0 8px rgba(var(--dot), .7);
+  filter: none;
+}
+.portfolio-system .digital-pointer::after {
+  clip-path: none;
+  border-radius: 50%;
+  border-color: currentColor;
+  background: rgba(var(--dot), .11);
+  box-shadow: inset 0 1px 2px var(--glass-light), 0 2px 8px #0004;
+}
+.portfolio-system .digital-pointer.interactive::after { transform: scale(1.28); }
+.portfolio-system .digital-pointer.pressed::after { transform: scale(.64); }
+@media (max-width: 900px) {
+  .portfolio-system { background-attachment: scroll; }
+}

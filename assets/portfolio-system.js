@@ -54,3 +54,29 @@
   });
   dialog.addEventListener('close', () => opener?.focus());
 })();
+
+(() => {
+  const canTilt = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  document.querySelectorAll('.featured-work .project-story, .page-skills .cd, .page-about .cd').forEach(card => {
+    card.classList.add('glass-depth');
+    let bounds;
+    const reset = () => {
+      bounds = null;
+      card.classList.remove('glass-active');
+    };
+    card.addEventListener('pointermove', event => {
+      if (!canTilt.matches || event.pointerType !== 'mouse') return;
+      bounds ??= card.getBoundingClientRect();
+      const x = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
+      const y = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height));
+      card.style.setProperty('--glass-rx', `${(0.5 - y) * 9}deg`);
+      card.style.setProperty('--glass-ry', `${(x - 0.5) * 11}deg`);
+      card.style.setProperty('--glass-x', `${x * 100}%`);
+      card.style.setProperty('--glass-y', `${y * 100}%`);
+      card.classList.add('glass-active');
+    });
+    card.addEventListener('pointerleave', reset);
+    window.addEventListener('scroll', reset, { passive: true });
+    canTilt.addEventListener('change', reset);
+  });
+})();

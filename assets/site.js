@@ -81,13 +81,13 @@ requestAnimationFrame(loop);
     cancelAnimationFrame(frame);
     frame = x = undefined;
     glow.className = '';
-    pointer.classList.remove('visible', 'interactive');
+    pointer.classList.remove('visible', 'interactive', 'pressed');
     document.documentElement.classList.remove('digital-cursor');
   }
 
   addEventListener('pointermove', event => {
     if (!enabled.matches || event.pointerType !== 'mouse'
-      || event.target.closest('input, textarea, select, [contenteditable], iframe')) {
+      || event.target.closest('input, textarea, select, [contenteditable], iframe, canvas, dialog, :disabled')) {
       hide();
       return;
     }
@@ -104,6 +104,12 @@ requestAnimationFrame(loop);
     pointer.classList.toggle('interactive', interactive);
     document.documentElement.classList.add('digital-cursor');
   }, { passive: true });
+  addEventListener('pointerdown', event => {
+    if (event.pointerType === 'mouse' && pointer.classList.contains('visible')) pointer.classList.add('pressed');
+  }, { passive: true });
+  for (const type of ['pointerup', 'pointercancel']) {
+    addEventListener(type, () => pointer.classList.remove('pressed'), { passive: true });
+  }
   document.documentElement.addEventListener('pointerleave', hide);
   addEventListener('blur', hide);
   enabled.addEventListener('change', hide);
