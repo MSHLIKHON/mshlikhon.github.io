@@ -51,7 +51,7 @@ def shell(key, title, desc, main, js=(), css=(), noindex=False):
     body = ('<body>\n<a class="skip-link" href="#top">Skip to content</a>\n<div id="bar"></div>' + field + '<div id="pv" aria-hidden="true"><img alt=""></div>\n'
         '<header><nav class="w" aria-label="Primary"><a class="brand" href="./"><img class="brand-av" src="assets/profile-avatar-v2.jpg" alt="" width="34" height="34">LIKHON<i>_</i></a><div class="ls">%s</div>'
         '<a class="game-btn" href="games.html"><span class="gb-tri" aria-hidden="true"></span>Games</a><button id="theme" class="theme-btn" type="button" aria-label="Switch light or dark theme"><span class="eclipse" aria-hidden="true"><span class="ecl-core"></span><span class="ecl-shadow"></span></span></button><button id="mt" class="mt" type="button" aria-label="Menu" aria-expanded="false">Menu</button></nav></header>\n'
-        + (FUNBAR % FUN.get(key, 'Take a break.')) + '\n'
+        + ('' if home else FUNBAR % FUN.get(key, 'Take a break.')) + '\n'
         '%s\n<footer>' + FUNSEG + '<div class="w fr"><span>© 2026 Md. Shyed Hasan Likhon</span><div>%s</div></div>' + '</footer>\n'
         '<script defer src="assets/site.js"></script>\n%s</body>\n</html>\n') % (
         links, main.replace('<main id="top">', '<main id="top" tabindex="-1">', 1), foot,
@@ -72,7 +72,7 @@ TKHTML_CONST = '<div class="toolkit" id="toolkit"><p class="toolkit-hint">Drag t
 # ---------------- home
 shell('index', 'Md. Shyed Hasan Likhon | Software Developer Portfolio',
       'Portfolio of Md. Shyed Hasan Likhon, a CSE undergraduate at UIU building web apps, databases and service workflows in Dhaka, Bangladesh.',
-      rd('templates/home-main.html'), js=['toolkit.js', 'hero-particles.js'], css=['toolkit.css'])
+      rd('templates/home-main.html'), js=['toolkit.js', 'hero-particles.js'], css=['toolkit.css', 'home-editorial.css'])
 
 # ---------------- about
 cur = [('Software Engineering and Information Systems', 'Majoring in Software Engineering, with interests in system analysis, networking, databases and reliable IT services.'),
