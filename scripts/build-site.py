@@ -72,7 +72,7 @@ TKHTML_CONST = '<div class="toolkit" id="toolkit"><p class="toolkit-hint">Drag t
 # ---------------- home
 shell('index', 'Md. Shyed Hasan Likhon | Software Developer Portfolio',
       'Portfolio of Md. Shyed Hasan Likhon, a CSE undergraduate at UIU building web apps, databases and service workflows in Dhaka, Bangladesh.',
-      rd('templates/home-main.html'), js=['toolkit.js', 'hero-particles.js'], css=['toolkit.css', 'home-editorial.css'])
+      rd('templates/home-main.html'), js=['toolkit.js', 'hero-particles.js', 'home-showcase.js'], css=['toolkit.css', 'home-editorial.css'])
 
 # ---------------- about
 def case_study(key, title, description, image, demo, readme, sections):
