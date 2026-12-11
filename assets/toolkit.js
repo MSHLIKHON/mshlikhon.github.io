@@ -84,11 +84,12 @@
   let raf = 0;
   let last = 0;
 
-  const shouldAnimate = () => visible && !reduceMotion.matches && !document.hidden;
+  const touchFirst = matchMedia('(pointer: coarse)');
+  const shouldAnimate = () => visible && !touchFirst.matches && !reduceMotion.matches && !document.hidden;
 
   function resize() {
     const rect = stage.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, touchFirst.matches ? 1.25 : 2);
     width = rect.width;
     height = rect.height;
     canvas.width = Math.round(width * dpr);
@@ -214,6 +215,7 @@
   };
   stage.addEventListener('pointerup', endDrag);
   stage.addEventListener('pointercancel', endDrag);
+  stage.addEventListener('lostpointercapture', endDrag);
 
   /* ---------------- Lifecycle ---------------- */
   new ResizeObserver(resize).observe(stage);

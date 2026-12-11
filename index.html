@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b1f16">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/likhon-animated.png" as="image" type="image/png">
+<link rel="preload" href="assets/likhon-hero.webp" as="image" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400..800&family=Inter:wght@300..800&family=JetBrains+Mono:wght@400..700&family=Hind+Siliguri:wght@500;600&display=swap">
 <link rel="stylesheet" href="assets/site.css">
@@ -30,32 +30,39 @@
 
 <main id="top" tabindex="-1">
 <section class="hero"><canvas class="particle-field" id="particle-field" aria-hidden="true"></canvas><div class="w hg">
-<figure class="cinematic-portrait"><img src="assets/likhon-animated.png" alt="Illustrated portrait of Md. Shyed Hasan Likhon" width="1130" height="1392" fetchpriority="high"></figure>
+<figure class="cinematic-portrait"><img src="assets/likhon-hero.webp" alt="Illustrated portrait of Md. Shyed Hasan Likhon" width="850" height="1047" fetchpriority="high"></figure>
 <div class="hero-editorial">
 <span class="kick"><b></b>Software Engineering · Dhaka, Bangladesh</span>
 <h1>Md. Shyed Hasan<br><em>Likhon.</em></h1>
 <p class="role">CSE undergraduate at United International University</p>
 <p class="sum">I build web tools for students in Bangladesh, from university admission practice to course and graduation planning.</p>
-<div class="btns"><a class="btn p" href="#work">See selected work ↓</a><a class="btn" href="resume.html">View résumé ↗</a></div>
+<p class="availability">Open to internships · Graduating Summer 2027</p>
+<p class="hero-proof">3 live student tools · 105/138 credits completed</p>
+<div class="btns"><a class="btn p" href="#work">See selected work ↓</a><a class="btn" href="assets/Md-Shyed-Hasan-Likhon-CV.pdf" download>Download CV ↓</a></div>
 <div class="srow"><a href="https://github.com/MSHLIKHON">GitHub ↗</a><a href="https://www.linkedin.com/in/mshlikhon/">LinkedIn ↗</a><a href="contact.html">Contact ↗</a></div>
 </div>
 </div></section>
 
+<section class="s" aria-labelledby="home-about"><div class="w">
+<h2 id="home-about">About me.</h2>
+<p class="lead">I’m a CSE undergraduate at United International University, majoring in Software Engineering. I build tools that make confusing student decisions easier, from finding admission deadlines to comparing the cost and CGPA impact of a retake.</p>
+</div></section>
+
 <section class="s" id="work"><div class="w">
 <h2>Selected work.</h2>
-<p class="lead">Two live tools for students in Bangladesh, from admission practice to graduation planning.</p>
+<p class="lead">Three live tools for students in Bangladesh, from admission practice to graduation planning.</p>
 <div class="featured-work">
   <article class="project-story">
     <a class="project-shot" href="assets/work-prostuti.webp" aria-label="View the full Prostuti screenshot"><img src="assets/work-prostuti.webp" alt="Prostuti admission practice interface" loading="lazy"></a>
     <div class="project-story-copy">
       <p class="project-category">Admission preparation · Cloudflare Workers</p>
       <h3>Prostuti</h3>
-      <p>Admission candidates can practise with a Bangla OMR interface and revisit previous attempts.</p>
-      <a class="btn p" href="https://admission-omr.myselfmshl.workers.dev/" target="_blank" rel="noopener">Live demo ↗</a>
+      <p>Paper OMR drills are hard to review. Candidates can practise with 20–120 questions per session and revisit saved attempts.</p>
+      <div class="btns"><a class="btn p" href="https://admission-omr.myselfmshl.workers.dev/" target="_blank" rel="noopener">Live demo ↗</a><a class="btn" href="case-prostuti.html">Case study ↗</a></div>
       <details class="project-case">
-        <summary>Case study</summary>
+        <summary>Contribution and demo guide</summary>
         <h4>My contribution</h4>
-        <p>I built the timed 100-question practice flow and the attempt history so students can review their sessions.</p>
+        <p>I built the timed OMR practice flow and the attempt history so students can review their sessions.</p>
         <h4>What to try</h4>
         <p>Open the demo, start a practice session and try marking answers on the Bangla OMR sheet.</p>
       </details>
@@ -66,10 +73,10 @@
     <div class="project-story-copy">
       <p class="project-category">Academic planning · Vercel</p>
       <h3>UIU Compass</h3>
-      <p>UIU students can compare course and retake choices before deciding what to register for.</p>
-      <div class="btns"><a class="btn p" href="https://uiucompass.vercel.app/" target="_blank" rel="noopener">Live demo ↗</a><a class="btn" href="https://github.com/MSHLIKHON/uiu-compass">Source ↗</a></div>
+      <p>Retakes can change both CGPA and tuition. UIU students can compare those trade-offs before registration.</p>
+      <div class="btns"><a class="btn p" href="https://mshlikhon.github.io/uiu-compass/" target="_blank" rel="noopener">Live demo ↗</a><a class="btn" href="case-uiu-compass.html">Case study ↗</a></div>
       <details class="project-case">
-        <summary>Case study</summary>
+        <summary>Contribution and demo guide</summary>
         <h4>My contribution</h4>
         <p>I brought course planning, CGPA estimates, retake comparisons and degree progress into one student planner.</p>
         <h4>What to try</h4>
@@ -77,10 +84,20 @@
       </details>
     </div>
   </article>
+  <article class="project-story">
+    <a class="project-shot" href="assets/work-admission-tracker.webp" aria-label="View the full Focus on Target screenshot"><img src="assets/work-admission-tracker.webp" alt="Focus on Target admission tracker interface" loading="lazy"></a>
+    <div class="project-story-copy">
+      <p class="project-category">University admissions · Vercel</p>
+      <h3>Focus on Target</h3>
+      <p>Admission dates and eligibility rules are scattered. Bangladeshi applicants can check deadlines, eligibility and exam clashes in one place.</p>
+      <h4>My contribution</h4>
+      <p>I brought application dates, eligibility checks and scheduling alerts into one tracker.</p>
+      <a class="btn p" href="https://focusontarget-hsc.vercel.app/" target="_blank" rel="noopener">Live demo ↗</a>
+    </div>
+  </article>
 </div>
 <h3 class="more-work">More projects</h3>
 <div class="rows">
-<a class="row" href="https://focusontarget-hsc.vercel.app/" target="_blank" rel="noopener" data-img="assets/work-admission-tracker.webp"><span class="t">Focus on Target</span><span class="d">A university admission tracker with application dates, eligibility checks and exam clash alerts.</span><span class="m">Vercel</span><span class="go">↗</span><img class="th" src="assets/work-admission-tracker.webp" alt="" loading="lazy"></a>
 <a class="row" href="https://github.com/MSHLIKHON/BloodBridge-BD" target="_blank" rel="noopener" data-img="assets/work-bloodbridge-donors.webp"><span class="t">BloodBridge BD</span><span class="d">Donor search by blood group and area, with a directory of demo profiles. Still in progress.</span><span class="m">PHP, MySQL</span><span class="go">↗</span><img class="th" src="assets/work-bloodbridge-donors.webp" alt="" loading="lazy"></a>
 <a class="row" href="https://ngdc-reunion-2026.netlify.app/" target="_blank" rel="noopener" data-img="assets/work-reunion.webp"><span class="t">NGDC Reunion 2026</span><span class="d">The event website for the 2026 New Government Degree College reunion.</span><span class="m">Netlify</span><span class="go">↗</span><img class="th" src="assets/work-reunion.webp" alt="" loading="lazy"></a>
 <a class="row" href="about.html"><span class="t">ChargeBD</span><span class="d">My final-year concept: EV station availability, time-slot booking and an operator dashboard for Bangladesh.</span><span class="m">In progress</span><span class="go">↗</span></a>
@@ -91,7 +108,7 @@
 <section class="s" id="toolkit"><div class="w">
 <h2>Technical toolkit.</h2>
 <p class="lead">Grouped by where each tool fits in my workflow, with honest levels instead of percentages.</p>
-<div class="toolkit" id="toolkit"><p class="toolkit-hint">Drag to rotate · Tap a skill to open its group</p><div class="orbit-stage" id="orbitStage" role="img" aria-label="Interactive 3D constellation of the tools I use"><canvas id="orbitCanvas" aria-hidden="true"></canvas><div class="orbit-center-figure"><img src="assets/portrait.webp" alt="" width="877" height="1080" loading="lazy" decoding="async"></div><div class="orbit-nodes" id="orbitNodes" aria-hidden="true"></div></div><div class="toolkit-list" id="toolkitList"><div class="tk-row active"><button class="tk-trigger" type="button" aria-expanded="true" aria-controls="tk-panel-0" id="tk-btn-0"><span class="tk-cat-name">Languages</span><span class="tk-meta"><span class="tk-inline-preview" aria-hidden="true"></span><span class="tk-plus" aria-hidden="true">+</span></span></button><div class="tk-panel" id="tk-panel-0" role="region" aria-labelledby="tk-btn-0"><div class="tk-panel-inner"><div class="tk-tags"><span class="tk-tag" data-orbit>C</span><span class="tk-tag" data-orbit>C++</span><span class="tk-tag" data-orbit>Java</span><span class="tk-tag" data-orbit>Python</span><span class="tk-tag" data-orbit>PHP</span><span class="tk-tag" data-orbit>JavaScript</span><span class="tk-tag" data-orbit>SQL</span></div></div></div></div><div class="tk-row"><button class="tk-trigger" type="button" aria-expanded="false" aria-controls="tk-panel-1" id="tk-btn-1"><span class="tk-cat-name">Frontend</span><span class="tk-meta"><span class="tk-inline-preview" aria-hidden="true"></span><span class="tk-plus" aria-hidden="true">+</span></span></button><div class="tk-panel" id="tk-panel-1" role="region" aria-labelledby="tk-btn-1"><div class="tk-panel-inner"><div class="tk-tags"><span class="tk-tag" data-orbit>HTML &amp; CSS</span><span class="tk-tag">JavaScript</span><span class="tk-tag">Canvas games</span><span class="tk-tag">Responsive UI</span><span class="tk-tag" data-orbit>Figma</span></div></div></div></div><div class="tk-row"><button class="tk-trigger" type="button" aria-expanded="false" aria-controls="tk-panel-2" id="tk-btn-2"><span class="tk-cat-name">Databases</span><span class="tk-meta"><span class="tk-inline-preview" aria-hidden="true"></span><span class="tk-plus" aria-hidden="true">+</span></span></button><div class="tk-panel" id="tk-panel-2" role="region" aria-labelledby="tk-btn-2"><div class="tk-panel-inner"><div class="tk-tags"><span class="tk-tag" data-orbit>MySQL</span><span class="tk-tag">SQL</span><span class="tk-tag" data-orbit>ER diagrams</span><span class="tk-tag">Normalization</span><span class="tk-tag">Database design</span></div></div></div></div><div class="tk-row"><button class="tk-trigger" type="button" aria-expanded="false" aria-controls="tk-panel-3" id="tk-btn-3"><span class="tk-cat-name">Edge &amp; Deploy</span><span class="tk-meta"><span class="tk-inline-preview" aria-hidden="true"></span><span class="tk-plus" aria-hidden="true">+</span></span></button><div class="tk-panel" id="tk-panel-3" role="region" aria-labelledby="tk-btn-3"><div class="tk-panel-inner"><div class="tk-tags"><span class="tk-tag" data-orbit>Cloudflare Workers</span><span class="tk-tag" data-orbit>Netlify</span><span class="tk-tag">GitHub Pages</span></div></div></div></div><div class="tk-row"><button class="tk-trigger" type="button" aria-expanded="false" aria-controls="tk-panel-4" id="tk-btn-4"><span class="tk-cat-name">Tools &amp; Workflow</span><span class="tk-meta"><span class="tk-inline-preview" aria-hidden="true"></span><span class="tk-plus" aria-hidden="true">+</span></span></button><div class="tk-panel" id="tk-panel-4" role="region" aria-labelledby="tk-btn-4"><div class="tk-panel-inner"><div class="tk-tags"><span class="tk-tag" data-orbit>Git &amp; GitHub</span><span class="tk-tag">VS Code</span><span class="tk-tag" data-orbit>Streamlit</span><span class="tk-tag" data-orbit>Packet Tracer</span><span class="tk-tag">Canva</span></div></div></div></div></div><p class="tk-levels"><strong>Comfortable</strong> C, HTML &amp; CSS, Git &amp; GitHub · <strong>Learning</strong> Python, PHP, Java, JavaScript, SQL, Streamlit, Figma · <strong>Foundation</strong> data modelling, normalization, networking</p></div>
+<div class="toolkit" id="toolkit"><p class="toolkit-hint">Drag to rotate · Tap a skill to open its group</p><div class="orbit-stage" id="orbitStage" role="img" aria-label="Interactive 3D constellation of the tools I use"><canvas id="orbitCanvas" aria-hidden="true"></canvas><div class="orbit-center-figure"><img src="assets/portrait.webp" alt="" width="877" height="1080" loading="lazy" decoding="async"></div><div class="orbit-nodes" id="orbitNodes" aria-hidden="true"></div></div><div class="toolkit-list" id="toolkitList"><div class="tk-row active"><button class="tk-trigger" type="button" aria-expanded="true" aria-controls="tk-panel-0" id="tk-btn-0"><span class="tk-cat-name">Languages</span><span class="tk-meta"><span class="tk-inline-preview" aria-hidden="true"></span><span class="tk-plus" aria-hidden="true">+</span></span></button><div class="tk-panel" id="tk-panel-0" role="region" aria-labelledby="tk-btn-0"><div class="tk-panel-inner"><div class="tk-tags"><span class="tk-tag" data-orbit>C</span><span class="tk-tag" data-orbit>C++</span><span class="tk-tag" data-orbit>Java</span><span class="tk-tag" data-orbit>Python</span><span class="tk-tag" data-orbit>PHP</span><span class="tk-tag" data-orbit>JavaScript</span><span class="tk-tag" data-orbit>SQL</span></div></div></div></div><div class="tk-row"><button class="tk-trigger" type="button" aria-expanded="false" aria-controls="tk-panel-1" id="tk-btn-1"><span class="tk-cat-name">Frontend</span><span class="tk-meta"><span class="tk-inline-preview" aria-hidden="true"></span><span class="tk-plus" aria-hidden="true">+</span></span></button><div class="tk-panel" id="tk-panel-1" role="region" aria-labelledby="tk-btn-1"><div class="tk-panel-inner"><div class="tk-tags"><span class="tk-tag" data-orbit>HTML &amp; CSS</span><span class="tk-tag">JavaScript</span><span class="tk-tag">Canvas games</span><span class="tk-tag">Responsive UI</span><span class="tk-tag" data-orbit>Figma</span></div></div></div></div><div class="tk-row"><button class="tk-trigger" type="button" aria-expanded="false" aria-controls="tk-panel-2" id="tk-btn-2"><span class="tk-cat-name">Databases</span><span class="tk-meta"><span class="tk-inline-preview" aria-hidden="true"></span><span class="tk-plus" aria-hidden="true">+</span></span></button><div class="tk-panel" id="tk-panel-2" role="region" aria-labelledby="tk-btn-2"><div class="tk-panel-inner"><div class="tk-tags"><span class="tk-tag" data-orbit>MySQL</span><span class="tk-tag">SQL</span><span class="tk-tag" data-orbit>ER diagrams</span><span class="tk-tag">Normalization</span><span class="tk-tag">Database design</span></div></div></div></div><div class="tk-row"><button class="tk-trigger" type="button" aria-expanded="false" aria-controls="tk-panel-3" id="tk-btn-3"><span class="tk-cat-name">Edge &amp; Deploy</span><span class="tk-meta"><span class="tk-inline-preview" aria-hidden="true"></span><span class="tk-plus" aria-hidden="true">+</span></span></button><div class="tk-panel" id="tk-panel-3" role="region" aria-labelledby="tk-btn-3"><div class="tk-panel-inner"><div class="tk-tags"><span class="tk-tag" data-orbit>Cloudflare Workers</span><span class="tk-tag" data-orbit>Netlify</span><span class="tk-tag">GitHub Pages</span></div></div></div></div><div class="tk-row"><button class="tk-trigger" type="button" aria-expanded="false" aria-controls="tk-panel-4" id="tk-btn-4"><span class="tk-cat-name">Tools &amp; Workflow</span><span class="tk-meta"><span class="tk-inline-preview" aria-hidden="true"></span><span class="tk-plus" aria-hidden="true">+</span></span></button><div class="tk-panel" id="tk-panel-4" role="region" aria-labelledby="tk-btn-4"><div class="tk-panel-inner"><div class="tk-tags"><span class="tk-tag" data-orbit>Git &amp; GitHub</span><span class="tk-tag">VS Code</span><span class="tk-tag" data-orbit>Streamlit</span><span class="tk-tag" data-orbit>Packet Tracer</span><span class="tk-tag">Canva</span></div></div></div></div></div><p class="tk-levels"><strong>Comfortable</strong> C, HTML &amp; CSS, JavaScript, SQL/MySQL, Git &amp; GitHub · <strong>Learning</strong> Python, PHP, Java, Streamlit, Figma · <strong>Foundation</strong> data modelling, normalization, networking</p></div>
 </section>
 
 <section class="s" id="journey"><div class="w">
@@ -105,12 +122,13 @@
 <ol class="tl">
 <li><time>2024 to 2026</time><h3>Deputy Logistics</h3><p>UIU Social Services Club. Event logistics, volunteers and materials.</p></li>
 <li><time>2023 to now</time><h3>General Member</h3><p>UIU App Forum. Workshops, seminars and tech activities.</p></li>
-<li><time>2020 to now</time><h3>Founder and Volunteer</h3><p>Relief during COVID-19 and floods, plus support for underprivileged children.</p></li>
+<li><time>2020 to now</time><h3>Founder and Volunteer</h3><p>Founded a personal welfare initiative, organised relief and community support during COVID-19 and flood emergencies, and supported underprivileged children through educational and humanitarian activities.</p></li>
 <li><time>2017 to 2018</time><h3>General Secretary</h3><p>National Children’s Task Force, school branch.</p></li>
 </ol></div></div></section>
 
 <section class="s" id="contact"><div class="w">
 <p class="big">Let’s build something useful.</p>
+<p><a href="mailto:myselfmshl@gmail.com"><u>myselfmshl@gmail.com</u></a></p>
 <div class="btns"><a class="btn p" href="contact.html">Send a message</a><a class="btn" href="https://www.linkedin.com/in/mshlikhon/" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn" href="https://x.com/shyed_likhon" target="_blank" rel="noopener">X ↗</a><a class="btn" href="https://www.facebook.com/shyed.likhon" target="_blank" rel="noopener">Facebook ↗</a><a class="btn" href="resume.html">Résumé</a></div>
 </div></section>
 </main>
