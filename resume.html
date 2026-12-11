@@ -12,7 +12,7 @@
     :root { --ink:#14231d; --muted:#5f7068; --accent:#08794b; --line:#dce7e1; --paper:#fff; --bg:#eaf1ed; }
     * { box-sizing:border-box; }
     body { margin:0; color:var(--ink); background:var(--bg); font-family:Arial, Helvetica, sans-serif; line-height:1.45; }
-    .toolbar { position:sticky; top:0; z-index:10; display:flex; justify-content:center; gap:10px; padding:12px; background:#0b1b14; }
+    .toolbar { position:sticky; top:0; z-index:10; display:flex; flex-wrap:wrap; justify-content:center; gap:10px; padding:12px; background:#0b1b14; }
     .toolbar a,.toolbar button { padding:10px 14px; border:1px solid #4f7564; border-radius:8px; color:#eafff5; background:transparent; font:700 12px Arial; cursor:pointer; text-decoration:none; }
     .toolbar button { color:#04130c; background:#72f6b1; border-color:#72f6b1; }
     .page { width:210mm; min-height:297mm; margin:22px auto; padding:16mm 17mm; background:var(--paper); box-shadow:0 20px 55px rgba(16,47,33,.16); }
@@ -45,7 +45,7 @@
   </style>
 </head>
 <body>
-  <div class="toolbar"><a href="./">← Back to Portfolio</a><button type="button" onclick="window.print()">Print / Save as PDF</button></div>
+  <nav class="toolbar" aria-label="Résumé actions"><a href="./">← Portfolio</a><a href="assets/Md-Shyed-Hasan-Likhon-CV.pdf" download>Download CV ↓</a><a href="contact.html">Contact ↗</a><button type="button" onclick="window.print()">Print / Save as PDF</button></nav>
   <article class="page">
     <header>
       <div class="resume-avatar">

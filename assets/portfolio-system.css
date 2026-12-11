@@ -1,0 +1,135 @@
+.portfolio-system {
+  --panel-radius: 22px;
+  --editorial: Georgia, "Times New Roman", serif;
+}
+
+.portfolio-system > header {
+  inset: 12px max(12px, calc((100vw - 1240px) / 2)) auto;
+  border: 1px solid var(--ln2);
+  border-radius: 22px;
+}
+.portfolio-system > header nav { min-height: 60px; }
+.portfolio-system > header .brand { font-family: var(--m); letter-spacing: -.04em; white-space: nowrap; }
+.portfolio-system > header .brand i { animation: none; margin-left: .28em; }
+.portfolio-system > header .ls a { letter-spacing: 0; text-transform: none; }
+.jump-open {
+  flex: none;
+  min-height: 40px;
+  border: 1px solid var(--ln2);
+  border-radius: 10px;
+  background: var(--el);
+  color: var(--tx);
+  font: 600 1rem var(--m);
+  cursor: pointer;
+}
+.jump-open kbd { font-size: .74rem; }
+.portfolio-system .ph {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(7.5rem, 15vw, 12rem) 0 clamp(2.5rem, 6vw, 5rem);
+  border-bottom: 1px solid var(--ln);
+  background:
+    radial-gradient(ellipse at 88% 22%, rgba(var(--dot), .17), transparent 56%),
+    repeating-linear-gradient(90deg, transparent 0 63px, var(--ln) 63px 64px);
+}
+.portfolio-system .ph h1 {
+  max-width: 16ch;
+  font: 500 clamp(3.3rem, 8vw, 7.5rem)/.98 var(--editorial);
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+.portfolio-system .ph .lead { max-width: 58ch; }
+.portfolio-system :is(.s, .sec) h2 { font-family: var(--editorial); font-weight: 500; letter-spacing: -.04em; }
+.portfolio-system .s + .s { border-top: 1px solid var(--ln); }
+.portfolio-system :is(.cd, .feat, .edu, .fm, .arcade-shell) {
+  border: 1px solid var(--ln2);
+  border-radius: var(--panel-radius);
+  background-color: var(--el);
+  box-shadow: 0 18px 40px -32px #0008;
+}
+.portfolio-system .cd { background-image: linear-gradient(145deg, rgba(var(--dot), .055), transparent 60%); }
+.portfolio-system .cd h3 { font-family: var(--d); }
+.portfolio-system .cd .k { color: var(--ac); }
+.portfolio-system .cd .ln { flex-wrap: wrap; }
+.portfolio-system .cd .ln a { padding: .45rem .65rem; border: 1px solid var(--ln2); border-radius: 8px; }
+.portfolio-system .cd img { border-radius: 12px; }
+.portfolio-system .btn {
+  border-radius: 10px;
+  min-height: 44px;
+  background: var(--el);
+  box-shadow: none;
+}
+.portfolio-system .btn.p { background: var(--ac); color: var(--ink); }
+.portfolio-system .btn::after { display: none; }
+.portfolio-system .fm { padding: clamp(1rem, 3.5vw, 2.5rem); }
+.portfolio-system .fm :is(input, textarea) { min-width: 0; background: var(--bg); }
+.portfolio-system .fm label { color: var(--tx); }
+.portfolio-system .tl li { padding-bottom: 1.25rem; border-bottom: 1px solid var(--ln); }
+.portfolio-system .vd { border: 1px solid var(--ln2); border-radius: var(--panel-radius); }
+.portfolio-system .wa-btn { border-radius: 14px; }
+.page-contact .ph { padding-bottom: 2.75rem; }
+.page-contact .ph h1 { max-width: 22ch; font-size: clamp(3rem, 6.6vw, 6.3rem); }
+.page-contact .ph + .sec { padding-block: 1.5rem 0; }
+.page-contact .ph + .sec + .sec { padding-top: 1.25rem; }
+.page-contact .wa-btn {
+  background: var(--el);
+  color: var(--ac);
+  box-shadow: none;
+  border-color: var(--ln2);
+}
+.page-projects .fl {
+  width: fit-content;
+  padding: .42rem;
+  border: 1px solid var(--ln2);
+  border-radius: 14px;
+  background: var(--el);
+}
+.page-projects .fl button[aria-pressed="true"] { background: var(--ac); color: var(--ink); }
+.page-projects .project-deck .cd img { aspect-ratio: 16/10; object-fit: contain; background: var(--bg); }
+.page-education .ring { border-radius: 50%; background: radial-gradient(circle, rgba(var(--dot), .12), transparent 72%); }
+.page-leadership .tl h3 { font-family: var(--editorial); font-size: clamp(1.4rem, 3vw, 2.1rem); }
+.page-games .arcade-menu { background: color-mix(in srgb, var(--ac) 6%, var(--el)); }
+.page-games .arcade-stage { background: radial-gradient(ellipse at 95% 0%, rgba(var(--dot), .12), transparent 60%); }
+.page-games .arcade-menu button[aria-selected="true"] { border-radius: 10px; }
+.system-footer { background: var(--el); }
+.footer-layout { display: grid; grid-template-columns: 1fr auto; gap: 1.4rem; }
+.footer-name { color: var(--tx); font: 500 clamp(1.6rem, 4vw, 3rem)/1.1 var(--editorial); margin: 0; }
+.footer-name em { color: var(--ac); }
+.footer-contact, .footer-links { display: flex; flex-wrap: wrap; gap: .6rem 1.15rem; }
+.footer-contact { justify-content: end; align-content: start; }
+.footer-links { grid-column: 1 / -1; padding-block: 1rem; border-block: 1px solid var(--ln); }
+.back-top { justify-self: end; }
+.jump-dialog {
+  width: min(34rem, calc(100% - 24px));
+  max-height: 85svh;
+  padding: 1.25rem;
+  border: 1px solid var(--ln2);
+  border-radius: var(--panel-radius);
+  color: var(--tx);
+  background: var(--el);
+}
+.jump-dialog::backdrop { background: #020906d9; backdrop-filter: blur(6px); }
+.jump-dialog form { float: right; }
+.jump-dialog h2 { margin: 0 0 .6rem; font-family: var(--editorial); }
+.jump-dialog input { display: block; width: 100%; padding: .7rem; border: 1px solid var(--ln2); border-radius: 9px; color: var(--tx); background: var(--bg); font: inherit; }
+.jump-dialog ul { list-style: none; padding: 0; margin: 0; }
+.jump-dialog li a { display: block; padding: .55rem .75rem; border-bottom: 1px solid var(--ln); }
+.jump-dialog li a:hover { color: var(--ac); }
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-system .ph .w { animation: portfolio-arrive .55s ease-out both; }
+  @keyframes portfolio-arrive { from { opacity: .6; transform: translateY(12px); } }
+}
+@media (max-width: 900px) {
+  .portfolio-system > header { inset: 6px 8px auto; border-radius: 14px; }
+  .portfolio-system > header nav { width: calc(100% - 16px); gap: 5px; flex-wrap: nowrap; }
+  .portfolio-system > header .brand { margin-right: auto; padding-inline: 6px; font-size: .87rem; }
+  .portfolio-system > header .game-btn { margin: 0; padding-inline: 7px; }
+  .jump-open { width: 34px; }
+  .jump-open kbd { display: none; }
+  .portfolio-system > header .ls { max-height: calc(100svh - 76px); overflow-y: auto; }
+}
+@media (max-width: 580px) {
+  .footer-layout { grid-template-columns: minmax(0, 1fr); }
+  .footer-contact { justify-content: start; }
+  .back-top { justify-self: start; }
+}

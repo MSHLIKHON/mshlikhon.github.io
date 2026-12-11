@@ -10,26 +10,6 @@ FONTS = 'https://fonts.googleapis.com/css2?family=Sora:wght@400..800&family=Inte
 EXT = ' target="_blank" rel="noopener"'
 
 
-FUN = {
- 'index': 'Serious portfolio, unserious corner \u2014 the arcade is open.',
- 'about': 'Enough about me \u2014 your turn to play.',
- 'projects': 'You have seen the work. Now beat a high score.',
- 'skills': 'Reflexes are a skill too. Prove it in the arcade.',
- 'games': 'You are in the fun zone. New high score loading\u2026',
- 'github': 'Code checked. Now check your Tetris stack.',
- 'education': 'Study break, officially approved.',
- 'leadership': 'Leading by example: breaks included.',
- 'resume': 'Hiring? First, a quick game \u2014 for research.',
- 'contact': 'One quick game before you hit send?',
- 'thanks': 'Message sent. Reward yourself with a game.',
- '404': 'This page rage-quit. The games did not.',
-}
-FUNBAR = '<div class="funbar"><div class="w fb-in"><span class="fb-tag">Fun break</span><p>%s</p><a href="games.html">Take a break \u2192</a><button class="fb-x" type="button" aria-label="Dismiss announcement">\u00d7</button></div></div>'
-FUNSEG = ('<div class="w funseg"><div class="funseg-copy"><span class="fb-tag">Take a break</span>'
- '<h2>All work? Take a play break.</h2><p>Five tiny browser games, built with the same care as the serious stuff. No sign-up, no downloads \u2014 just play.</p></div>'
- '<div class="chips"><a href="games.html">ChargeBD Rush</a><a href="games.html">Tetris</a><a href="games.html">Snake</a><a href="games.html">Tic-Tac-Toe</a><a href="games.html">Memory</a><a class="chip-go" href="games.html">Open the arcade \u2192</a></div></div>')
-WMARK = '<div class="wmark" aria-hidden="true">LIKHON_</div>'
-
 def shell(key, title, desc, main, js=(), css=(), noindex=False):
     home = key == 'index'
     url = BASE + ('' if home else key + '.html')
@@ -41,19 +21,24 @@ def shell(key, title, desc, main, js=(), css=(), noindex=False):
         '<meta property="og:image" content="%sassets/og-card.jpg">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="theme-color" content="#0b1f16">\n'
         '<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">\n%s'
         '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link rel="stylesheet" href="%s">\n'
-        '<link rel="stylesheet" href="assets/site.css">\n%s'
+        '<link rel="stylesheet" href="assets/site.css">\n%s<link rel="stylesheet" href="assets/portfolio-system.css">\n'
         '<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>\n%s</head>\n') % (
         title, desc, url, '<meta name="robots" content="noindex">\n' if noindex else '', title, desc, url, BASE,
         '<link rel="preload" href="assets/likhon-hero.webp" as="image" type="image/webp">\n' if home else '', FONTS,
         ''.join('<link rel="stylesheet" href="assets/%s">\n' % c for c in css),
         '<script type="application/ld+json">%s</script>\n' % LD if home else '')
     field = '' if home else '<canvas id="field" aria-hidden="true"></canvas>'
-    body = ('<body>\n<a class="skip-link" href="#top">Skip to content</a>\n<div id="bar"></div>' + field + '<div id="pv" aria-hidden="true"><img alt=""></div>\n'
-        '<header><nav class="w" aria-label="Primary"><a class="brand" href="./"><img class="brand-av" src="assets/profile-avatar-v2.jpg" alt="" width="34" height="34">LIKHON<i>_</i></a><div class="ls">%s</div>'
-        '<a class="game-btn" href="games.html"><span class="gb-tri" aria-hidden="true"></span>Games</a><button id="theme" class="theme-btn" type="button" aria-label="Switch light or dark theme"><span class="eclipse" aria-hidden="true"><span class="ecl-core"></span><span class="ecl-shadow"></span></span></button><button id="mt" class="mt" type="button" aria-label="Menu" aria-expanded="false">Menu</button></nav></header>\n'
-        + ('' if home else FUNBAR % FUN.get(key, 'Take a break.')) + '\n'
-        '%s\n<footer>' + FUNSEG + '<div class="w fr"><span>© 2026 Md. Shyed Hasan Likhon</span><div>%s</div></div>' + '</footer>\n'
-        '<script defer src="assets/site.js"></script>\n%s</body>\n</html>\n') % (
+    body = ('<body class="portfolio-system page-' + key + '">\n<a class="skip-link" href="#top">Skip to content</a>\n<div id="bar"></div>' + field + '<div id="pv" aria-hidden="true"><img alt=""></div>\n'
+        '<header><nav class="w" aria-label="Primary"><a class="brand" href="./">LIKHON<i>↗</i></a><div class="ls">%s</div>'
+        '<button class="jump-open" type="button" aria-haspopup="dialog" aria-label="Find a page" hidden>⌕ <kbd>Ctrl K</kbd></button>'
+        '<a class="game-btn" href="games.html" aria-label="Games"><span class="gb-tri" aria-hidden="true"></span><span>Games</span></a><button id="theme" class="theme-btn" type="button" aria-label="Switch light or dark theme"><span class="eclipse" aria-hidden="true"><span class="ecl-core"></span><span class="ecl-shadow"></span></span></button><button id="mt" class="mt" type="button" aria-label="Menu" aria-expanded="false">Menu</button></nav></header>\n'
+        '%s\n<footer class="system-footer"><div class="w footer-layout">'
+        '<div><p class="footer-name">Md. Shyed Hasan <em>Likhon.</em></p><p>Software Engineering · Dhaka, Bangladesh</p></div>'
+        '<div class="footer-contact"><a href="mailto:myselfmshl@gmail.com">Email ↗</a><a href="https://www.linkedin.com/in/mshlikhon/">LinkedIn ↗</a><a href="assets/Md-Shyed-Hasan-Likhon-CV.pdf" download>Download CV ↓</a></div>'
+        '<nav class="footer-links" aria-label="Footer">%s</nav><small>© 2026 Md. Shyed Hasan Likhon</small><a class="back-top" href="#top">Back to top ↑</a></div></footer>\n'
+        '<dialog class="jump-dialog" aria-labelledby="jump-title"><form method="dialog"><button class="btn" type="submit" aria-label="Close page finder">×</button></form>'
+        '<h2 id="jump-title">Find a page</h2><label for="jump-query">Search pages and projects</label><input id="jump-query" type="search" autocomplete="off"><p role="status"></p><ul></ul></dialog>'
+        '<script defer src="assets/site.js"></script>\n<script defer src="assets/portfolio-system.js"></script>\n%s</body>\n</html>\n') % (
         links, main.replace('<main id="top">', '<main id="top" tabindex="-1">', 1), foot,
         ''.join('<script defer src="assets/%s"></script>\n' % j for j in js))
     (R / (key + '.html')).write_text(head + body, encoding='utf8')
@@ -128,8 +113,9 @@ P = [
  ('academic', '', 'Game of Life', 'A Java implementation of Conway’s cellular automaton, where each cell’s neighbours decide whether it survives.', ['Java', 'Simulation'], [('GitHub', 'https://github.com/MSHLIKHON/Game-of-life')]),
 ]
 kinds = {'live': 'Live web app', 'proto': 'Prototype', 'academic': 'Academic'}
-pc = ''.join('<article class="cd" data-k="%s">%s<span class="k">%s</span><h3>%s</h3><p>%s</p>%s%s</article>' % (
-    k, ('<img src="assets/%s" alt="" loading="lazy">' % im) if im else '', kinds[k], t, d, tags(tg), lns(l)) for k, im, t, d, tg, l in P)
+pc = ''.join('<article class="cd" data-k="%s"%s>%s<span class="k">%s</span><h3>%s</h3><p>%s</p>%s%s</article>' % (
+    k, ' id="focus-on-target"' if t == 'Focus on Target' else '',
+    ('<img src="assets/%s" alt="" loading="lazy">' % im) if im else '', kinds[k], t, d, tags(tg), lns(l)) for k, im, t, d, tg, l in P)
 fl = '<div class="fl" role="group" aria-label="Filter projects">%s</div>' % ''.join(
     '<button type="button" data-filter="%s" aria-pressed="%s">%s</button>' % (k, 'true' if k == 'all' else 'false', n) for k, n in [('all', 'All'), ('live', 'Live'), ('proto', 'Prototypes'), ('academic', 'Academic')])
 sim = ('<div class="feat" id="chargebd"><div><h2>ChargeBD</h2><p class="lead" style="margin:0 0 14px">Smart EV charging network and management system for Bangladesh. A final-year concept in progress: station availability, time-slot booking and an operator workflow.</p>'
