@@ -44,7 +44,7 @@ def shell(key, title, desc, main, js=(), css=(), noindex=False):
         '<link rel="stylesheet" href="assets/site.css">\n%s'
         '<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>\n%s</head>\n') % (
         title, desc, url, '<meta name="robots" content="noindex">\n' if noindex else '', title, desc, url, BASE,
-        '<link rel="preload" href="assets/portrait.webp" as="image" type="image/webp">\n' if home else '', FONTS,
+        '<link rel="preload" href="assets/likhon-animated.png" as="image" type="image/png">\n' if home else '', FONTS,
         ''.join('<link rel="stylesheet" href="assets/%s">\n' % c for c in css),
         '<script type="application/ld+json">%s</script>\n' % LD if home else '')
     field = '' if home else '<canvas id="field" aria-hidden="true"></canvas>'
