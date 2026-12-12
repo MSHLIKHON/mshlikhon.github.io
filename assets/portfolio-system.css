@@ -137,6 +137,7 @@
 /* Shared glass surfaces over the portfolio grid. */
 .portfolio-system {
   --glass: color-mix(in srgb, var(--el) 70%, transparent);
+  --glass-reading: color-mix(in srgb, var(--el) 90%, transparent);
   --glass-edge: color-mix(in srgb, var(--ac) 28%, var(--ln));
   --glass-light: color-mix(in srgb, var(--tx) 10%, transparent);
   background-attachment: fixed;
@@ -153,9 +154,18 @@
   border-top-color: var(--glass-edge);
 }
 .portfolio-system :is(.cd, .feat, .edu, .fm, .arcade-shell, .project-story) {
-  background: linear-gradient(145deg, var(--glass-light), transparent 56%), var(--glass);
+  background: linear-gradient(145deg, var(--glass-light), transparent 45%), var(--glass-reading);
   border-color: var(--glass-edge);
   box-shadow: inset 0 1px var(--glass-light), 0 12px 32px -22px #0008;
+}
+.portfolio-system .project-story:focus-within,
+.portfolio-system .cd:focus-within { border-color: var(--ac); }
+.portfolio-system .project-shot::after { box-shadow: 0 4px 18px #0005; }
+.portfolio-system .jump-dialog { background: var(--glass-reading); }
+.jump-dialog li a:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--ac) 12%, transparent);
+  color: var(--tx);
+  border-radius: 8px;
 }
 .portfolio-system .btn:not(.p) {
   background: linear-gradient(160deg, var(--glass-light), transparent), var(--glass);
@@ -206,4 +216,12 @@
 .portfolio-system .digital-pointer.pressed::after { transform: scale(.64); }
 @media (max-width: 900px) {
   .portfolio-system { background-attachment: scroll; }
+  .portfolio-system > header .ls {
+    margin-top: 8px;
+    border: 1px solid var(--glass-edge);
+    border-radius: 14px;
+    padding: .5rem;
+    background: var(--el);
+  }
+  .portfolio-system > header .ls a { min-height: 44px; }
 }
