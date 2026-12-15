@@ -10,12 +10,14 @@
     ...Array.from(document.querySelectorAll('.footer-links a'), link => [link.textContent, link.href]),
     ['Prostuti case study', 'case-prostuti.html'],
     ['UIU Compass case study', 'case-uiu-compass.html'],
-    ['Focus on Target project', 'projects.html#focus-on-target'],
+    ['Focus on Target case study', 'case-focus-on-target.html'],
+    ['ChargeBD station finder', 'projects.html#chargebd'],
   ];
 
   function render() {
-    const query = input.value.trim().toLowerCase();
-    const matches = pages.filter(([name]) => name.toLowerCase().includes(query));
+    const normalize = text => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+    const query = normalize(input.value.trim());
+    const matches = pages.filter(([name]) => normalize(name).includes(query));
     status.textContent = matches.length ? '' : 'No matching pages.';
     list.replaceChildren(...matches.map(([name, url]) => {
       const item = document.createElement('li');
@@ -38,6 +40,11 @@
   }
 
   trigger.hidden = false;
+  const shortcut = trigger.querySelector('kbd');
+  if (/Mac|iPhone|iPad/.test(navigator.platform)) shortcut.textContent = '⌘ K';
+  list.addEventListener('click', event => {
+    if (event.target.closest('a')) dialog.close();
+  });
   trigger.addEventListener('click', open);
   input.addEventListener('input', render);
   input.addEventListener('keydown', event => {

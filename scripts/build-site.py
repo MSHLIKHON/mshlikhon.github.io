@@ -13,7 +13,8 @@ EXT = ' target="_blank" rel="noopener"'
 def shell(key, title, desc, main, js=(), css=(), noindex=False):
     home = key == 'index'
     url = BASE + ('' if home else key + '.html')
-    links = ''.join('<a href="%s"%s>%s</a>' % ("./" if k == "index" else k + ".html", ' aria-current="page"' if k == key else '', n) for k, n in NAV if k != 'games')
+    active_section = 'projects' if key.startswith('case-') else key
+    links = ''.join('<a href="%s"%s>%s</a>' % ("./" if k == "index" else k + ".html", ' aria-current="page"' if k == active_section else '', n) for k, n in NAV if k != 'games')
     foot = ''.join('<a href="%s.html">%s</a>' % (k, n) for k, n in FOOT)
     head = ('<!doctype html>\n<html lang="en" data-theme="dark">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
         '<title>%s</title>\n<meta name="description" content="%s">\n<link rel="canonical" href="%s">\n%s'
@@ -61,12 +62,13 @@ shell('index', 'Md. Shyed Hasan Likhon | Software Developer Portfolio',
 
 # ---------------- about
 def case_study(key, title, description, image, demo, readme, sections):
+    source_link = '<a class="btn" href="%s">GitHub README ↗</a>' % readme if readme else ''
     article = (
-        '<article class="case-article"><figure><img src="assets/%s" alt="%s interface screenshot"></figure>'
+        '<article class="case-article"><div class="case-media"><figure><img src="assets/%s" alt="%s interface screenshot"></figure>'
         '<div class="btns"><a class="btn p" href="%s">Live demo ↗</a>'
-        '<a class="btn" href="%s">GitHub README%s ↗</a></div>%s'
-        '<p><a href="./#work">← Back to selected work</a></p></article>'
-    ) % (image, title, demo, readme, ' (private repository)' if key == 'case-prostuti' else '',
+        '%s</div></div><div class="case-notes">%s'
+        '<p><a href="./#work">← Back to selected work</a></p></div></article>'
+    ) % (image, title, demo, source_link,
          ''.join('<section><h2>%s</h2><p>%s</p></section>' % item for item in sections))
     shell(key, title + ' | Case study', description,
           '<main id="top">' + ph(title, description) + sec(article) + '</main>',
@@ -74,7 +76,7 @@ def case_study(key, title, description, image, demo, readme, sections):
 
 case_study('case-prostuti', 'Prostuti', 'A Bangla OMR practice app for university admission candidates.',
            'work-prostuti.webp', 'https://admission-omr.myselfmshl.workers.dev/',
-           'https://github.com/MSHLIKHON/admission-omr#readme', [
+           None, [
     ('Problem', 'Paper OMR drills make timed practice and reviewing previous mistakes cumbersome. Prostuti gives candidates a Bangla practice sheet with 20–120 questions and a saved attempt history.'),
     ('My contribution', 'I built the OMR practice flow, including timed sessions and attempt review. Students can resume after a refresh and see their history after finishing.'),
     ('Why Cloudflare Workers and D1', 'A static site can display the sheet, but the app needs server-side deadlines and durable answers. Workers handles those rules and D1 stores attempts and answers so a refresh does not reset the session.'),
@@ -101,10 +103,18 @@ about = ph('About me', 'I combine technical learning with teamwork, communicatio
     '<div class="feat"><div><h2>Software for a more connected Bangladesh.</h2><p class="lead" style="margin:0">My final-year concept, ChargeBD, plans EV charging with live station availability and time-slot booking.</p></div><div class="btns"><a class="btn p" href="projects.html#chargebd">Try the station finder</a><a class="btn" href="games.html">Play ChargeBD Rush</a></div></div>')
 shell('about', 'About | Md. Shyed Hasan Likhon', 'About Md. Shyed Hasan Likhon: CSE undergraduate at United International University, Dhaka, focused on software engineering, databases and service workflows.', '<main id="top">' + about + '</main>')
 
+case_study('case-focus-on-target', 'Focus on Target', 'An admission calendar for university applicants in Bangladesh.',
+           'work-admission-tracker.webp', 'https://focusontarget-hsc.vercel.app/', None, [
+    ('Problem', 'An applicant comparing several universities has to track two different dates for each one. An application deadline tells them when to act. An exam date tells them whether two choices can fit into the same day.'),
+    ('My contribution', 'I brought eligibility checks, application deadlines and exam clash alerts into one tracker so students can narrow their choices before applying.'),
+    ('Try a comparison', 'Choose two universities, check the eligibility criteria and compare the exam dates. If the dates overlap, review the published exam times before paying either application fee.'),
+    ('Data limits', 'Admission schedules can change during the application cycle. The university’s official notice is the final reference for deadlines, eligibility and exam times.'),
+])
+
 # ---------------- projects
 P = [
  ('live', 'work-prostuti.webp', 'Prostuti: Admission OMR', 'Paper OMR drills are hard to review. Candidates can practise with 20–120 questions per session and revisit saved attempts.', ['Cloudflare Workers', 'Timed practice'], [('Open app', 'https://admission-omr.myselfmshl.workers.dev/'), ('Case study', 'case-prostuti.html')]),
- ('live', 'work-admission-tracker.webp', 'Focus on Target', 'Admission rules and dates are scattered. Bangladeshi applicants can check deadlines, eligibility and exam clashes in one place.', ['Education', 'Vercel'], [('Open app', 'https://focusontarget-hsc.vercel.app/')]),
+ ('live', 'work-admission-tracker.webp', 'Focus on Target', 'Admission rules and dates are scattered. Bangladeshi applicants can check deadlines, eligibility and exam clashes in one place.', ['Education', 'Vercel'], [('Open app', 'https://focusontarget-hsc.vercel.app/'), ('Case study', 'case-focus-on-target.html')]),
  ('live', 'work-compass.webp', 'UIU Compass', 'Retakes can change both CGPA and tuition. UIU students can compare those trade-offs before registration.', ['Academic planning', 'React PWA'], [('Open planner', 'https://mshlikhon.github.io/uiu-compass/'), ('Case study', 'case-uiu-compass.html'), ('Source', 'https://github.com/MSHLIKHON/uiu-compass')]),
  ('live', 'work-reunion.webp', 'NGDC Reunion 2026', 'The event website for the 2026 New Government Degree College reunion.', ['Event website', 'Netlify'], [('Open website', 'https://ngdc-reunion-2026.netlify.app/')]),
  ('proto', 'work-bloodbridge-donors.webp', 'BloodBridge BD', 'Donor search by blood group and area, with a directory of demo profiles. Still in progress.', ['PHP', 'MySQL', 'Access control', 'Reporting'], [('GitHub', 'https://github.com/MSHLIKHON/BloodBridge-BD'), ('Demo video', 'assets/bloodbridge.webm')]),
@@ -139,12 +149,12 @@ S = [('C', 'C', 'Comfortable', 'Programming fundamentals, problem solving and ac
 sk = '<div class="g3">%s</div>' % ''.join(card(n, d, k=lv) for a, n, lv, d in S)
 orb = TKHTML_CONST
 shell('skills', 'Skills | Md. Shyed Hasan Likhon', 'Tools used by Md. Shyed Hasan Likhon: C, C++, Java, Python, PHP, JavaScript, SQL and Git, with honest proficiency levels.',
-      '<main id="top">' + ph('Technical toolkit', 'Tools I use while learning and building, grouped by where they fit in my workflow.') + sec(orb) + sec('<h2>Depth by skill</h2>' + sk) + '</main>', js=['toolkit.js'], css=['toolkit.css'])
+      '<main id="top">' + ph('Technical toolkit', 'I use JavaScript for interactive interfaces, SQL for data modelling and Python for learning tools.') + sec(orb) + sec('<h2>Depth by skill</h2>' + sk) + '</main>', js=['toolkit.js'], css=['toolkit.css'])
 
 # ---------------- education
 ring = ('<div class="edu"><div class="ring"><svg viewBox="0 0 112 112" aria-hidden="true"><circle class="bg" cx="56" cy="56" r="50"/><circle class="fg" cx="56" cy="56" r="50"/></svg><div><strong>76%</strong><small>105 of 138 credits<br>33 credits remaining</small></div></div>'
         '<h3>BSc in Computer Science and Engineering</h3><p>United International University, Dhaka. Expected Summer 2027.</p></div>')
-edu = ph('Academic journey', 'Progressing through UIU’s 138-credit BSCSE programme with a focus on problem solving, teamwork, communication and responsible engineering.') + sec(
+edu = ph('Academic journey', 'I’m studying Computer Science and Engineering at United International University, with a major in Software Engineering.') + sec(
     '<div class="jg">%s%s</div>' % (ring, tl([('2020', 'Higher Secondary Certificate, Science', 'New Govt. Degree College, Rajshahi. GPA 5.00 out of 5.00.'), ('2018', 'Secondary School Certificate, Science', 'Naogaon Krishnadhan Govt High School, Naogaon. GPA 5.00 out of 5.00.')])))
 shell('education', 'Education | Md. Shyed Hasan Likhon', 'Education of Md. Shyed Hasan Likhon: BSc in Computer Science and Engineering at United International University, expected Summer 2027.', '<main id="top">' + edu + '</main>')
 
@@ -181,9 +191,9 @@ shell('games', 'Games | Md. Shyed Hasan Likhon', 'A small browser arcade built b
 form = ('<form class="fm" id="contact-form" action="https://formsubmit.co/myselfmshl@gmail.com" method="POST"><input type="hidden" name="_subject" value="New portfolio message"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="text" name="_honey" style="display:none"><input type="hidden" name="_next" value="%sthanks.html">'
         '<label>Name<input name="name" required autocomplete="name"></label><label>Your email<input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label><label>Subject<input name="subject" required></label>'
         '<label>Message<textarea name="message" required></textarea></label><button class="btn p" type="submit">Send message</button><p style="margin:0">FormSubmit forwards this message. You can also email <a href="mailto:myselfmshl@gmail.com" style="text-decoration:underline;overflow-wrap:anywhere">myselfmshl@gmail.com</a> directly.</p></form>') % BASE
-con = ph('Let’s build something useful', 'I’m seeking a junior software engineering role working on databases and service workflows. I bring a Software Engineering focus alongside teamwork, coordination and community service.') + sec('<a class="wa-btn" href="https://wa.me/8801797375496" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span class="wa-tx"><strong>Chat on WhatsApp</strong><small>Fastest way to reach me · tap to chat</small></span><span class="wa-arrow" aria-hidden="true">↗</span></a>') + sec(
-    '<div class="g2"><div style="display:grid;gap:18px;align-content:start">' + card('Based in Dhaka, Bangladesh', 'Open to junior software engineer roles, internships and collaboration.', k='Location') +
-    card('Reach me directly', 'WhatsApp is quickest — use the green button above. These work too.', lns([('Email me', 'mailto:myselfmshl@gmail.com'), ('LinkedIn', 'https://www.linkedin.com/in/mshlikhon/'), ('Facebook', 'https://www.facebook.com/shyed.likhon'), ('GitHub', 'https://github.com/MSHLIKHON'), ('X', 'https://x.com/shyed_likhon')])) + '</div>' + form + '</div>')
+con = ph('Get in touch', 'I’m available for software engineering internships and junior roles. I’d love to hear about your team and the problems you’re solving.') + sec('<a class="wa-btn" href="https://wa.me/8801797375496" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span class="wa-tx"><strong>Chat on WhatsApp</strong><small>Fastest way to reach me · tap to chat</small></span><span class="wa-arrow" aria-hidden="true">↗</span></a>') + sec(
+    '<div class="g2"><div style="display:grid;gap:18px;align-content:start">' + card('Based in Dhaka, Bangladesh', 'Local time zone · UTC+6', k='Location') +
+    card('Reach me directly', 'Email me at myselfmshl@gmail.com or find me on LinkedIn.', lns([('Email me', 'mailto:myselfmshl@gmail.com'), ('LinkedIn', 'https://www.linkedin.com/in/mshlikhon/'), ('Facebook', 'https://www.facebook.com/shyed.likhon'), ('GitHub', 'https://github.com/MSHLIKHON'), ('X', 'https://x.com/shyed_likhon')])) + '</div>' + form + '</div>')
 shell('contact', 'Contact | Md. Shyed Hasan Likhon', 'Contact Md. Shyed Hasan Likhon about junior software engineer opportunities, internships and collaboration.', '<main id="top">' + con + '</main>')
 
 # ---------------- thanks and 404
