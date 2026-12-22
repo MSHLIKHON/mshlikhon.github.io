@@ -7,15 +7,15 @@
   const status = dialog.querySelector('[role="status"]');
   const pages = [
     ['Home', './'],
-    ...Array.from(document.querySelectorAll('.footer-links a'), link => [link.textContent, link.href]),
+    ...Array.from(document.querySelectorAll('[data-kind]'), item => [item.querySelector('h3').textContent, '#' + item.id]),
+    ...Array.from(document.querySelectorAll('.footer-links a, .ls a[href^="#"]'), link => [link.textContent, link.href]),
     ['Prostuti case study', 'case-prostuti.html'],
-    ['UIU Compass case study', 'case-uiu-compass.html'],
     ['Focus on Target case study', 'case-focus-on-target.html'],
     ['ChargeBD station finder', 'projects.html#chargebd'],
   ];
 
+  const normalize = text => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
   function render() {
-    const normalize = text => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
     const query = normalize(input.value.trim());
     const matches = pages.filter(([name]) => normalize(name).includes(query));
     status.textContent = matches.length ? '' : 'No matching pages.';
@@ -74,33 +74,4 @@
     }
   });
   dialog.addEventListener('close', () => opener?.focus());
-})();
-
-(() => {
-  const canTilt = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-  document.querySelectorAll('.featured-work .project-story, .page-skills .cd, .page-about .cd').forEach(card => {
-    card.classList.add('glass-depth');
-    let bounds;
-    const reset = () => {
-      bounds = null;
-      card.classList.remove('glass-active');
-    };
-    card.addEventListener('pointermove', event => {
-      if (!canTilt.matches || event.pointerType !== 'mouse') return;
-      bounds ??= card.getBoundingClientRect();
-      const x = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
-      const y = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height));
-      card.style.setProperty('--glass-rx', `${(0.5 - y) * 9}deg`);
-      card.style.setProperty('--glass-ry', `${(x - 0.5) * 11}deg`);
-      card.style.setProperty('--glass-x', `${x * 100}%`);
-      card.style.setProperty('--glass-y', `${y * 100}%`);
-      card.classList.add('glass-active');
-    });
-    card.addEventListener('pointerleave', reset);
-    card.addEventListener('pointercancel', reset);
-    window.addEventListener('blur', reset);
-    window.addEventListener('resize', reset);
-    window.addEventListener('scroll', reset, { passive: true });
-    canTilt.addEventListener('change', reset);
-  });
 })();

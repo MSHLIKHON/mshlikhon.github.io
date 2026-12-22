@@ -67,10 +67,7 @@
   @keyframes portrait-drift { 50% { transform: translateY(-7px); } }
 }
 
-#work {
-  border-top: 1px solid var(--ln);
-  padding-top: clamp(2.75rem, 6vw, 5.5rem);
-}
+
 .availability {
   display: inline-block;
   margin: 0 0 1rem;
@@ -78,7 +75,7 @@
   color: var(--ac);
   font-size: .9rem;
 }
-#work { scroll-margin-top: 5rem; }
+#work { scroll-margin-top: 0; }
 #work .featured-work { margin-top: 2rem; }
 .featured-work { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
 .project-story {
